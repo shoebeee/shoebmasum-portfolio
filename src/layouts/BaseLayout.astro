@@ -1,0 +1,78 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  active?: string;
+}
+const {
+  title = "Muhammad Shoeb Al Masum | Telecom BSS & Solution Architecture",
+  description = "Professional portfolio of Muhammad Shoeb Al Masum, a telecom technology professional focused on BSS, solution architecture and enterprise transformation.",
+  active = ""
+} = Astro.props;
+const nav = [
+  { href: "/", label: "Home", key: "home" },
+  { href: "/about/", label: "About", key: "about" },
+  { href: "/expertise/", label: "Expertise", key: "expertise" },
+  { href: "/work/", label: "Architecture Work", key: "work" },
+  { href: "/career/", label: "Career", key: "career" }
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href={`https://shoebmasum.me${Astro.url.pathname}`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={`https://shoebmasum.me${Astro.url.pathname}`} />
+    <meta property="og:site_name" content="Muhammad Shoeb Al Masum" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="/" aria-label="Muhammad Shoeb Al Masum home">
+          <span class="brand-mark">SM</span>
+          <span>Muhammad Shoeb Al Masum<small>Telecom · BSS · Architecture</small></span>
+        </a>
+        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+        <nav class="nav-links" aria-label="Main navigation">
+          {nav.map((item) => <a class={active === item.key ? "active" : ""} href={item.href}>{item.label}</a>)}
+          <a class="nav-cta" href="/contact/">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <div>
+          <div class="footer-name">Muhammad Shoeb Al Masum</div>
+          <div class="footer-small">Telecom BSS · Solution Architecture · Enterprise Transformation</div>
+          <div class="footer-small">© {new Date().getFullYear()} · Professional portfolio</div>
+        </div>
+        <div class="footer-links">
+          <a href="/work/">Architecture work</a>
+          <a href="/career/">Career</a>
+          <a href="https://www.linkedin.com/in/muhammad-shoeb-al-masum-51ab5a5/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const toggle = document.querySelector(".menu-toggle");
+      const nav = document.querySelector(".nav-links");
+      toggle?.addEventListener("click", () => {
+        const open = nav?.classList.toggle("open") ?? false;
+        toggle.setAttribute("aria-expanded", String(open));
+      });
+    </script>
+  </body>
+</html>

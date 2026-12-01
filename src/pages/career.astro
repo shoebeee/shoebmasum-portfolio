@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const roles = [
+  { title: "Senior Transformation Architect | Information Technology", date: "November 2024 – Present", points: ["Drive BSS transformation towards catalog-driven product design and order management.", "Lead technical evaluation of an iPaaS initiative from RFQ through technical assessment and partner evaluation.", "Led EOC/ECM integration for reporting and ODS, ensuring technical soundness and business alignment.", "Architected and assessed a Carrier-Locked Contract Bundle solution spanning 15+ systems and partner components across BSS, telecom channels, digital channels, analytics and RAFM."] },
+  { title: "Senior Staff Engineer | Software Engineering – Digital", date: "August 2023 – November 2024", points: ["Led digital services development across web ecosystems and ICT solutions.", "Drove requirements analysis, architecture design, project planning and technical execution.", "Oversaw digital product development, capacity planning, capability development and lifecycle management.", "Led agile product development, cross-functional delivery, vendor selection and technology standardization.", "Managed annual application and infrastructure budgets and contributed to talent development."] },
+  { title: "Senior Lead Engineer | Architecture & Service Design | IT | Technology", date: "September 2020 – July 2023", points: ["Worked across business analysis, end-to-end service design and solution architecture planning.", "Contributed to RPA and AIOps initiatives.", "Supported architecture and technology assessments across digital payment, device financing, contact centre and emerging technology initiatives."] },
+  { title: "Senior Lead Engineer | VAS Platforms | IT | Technology", date: "November 2017 – August 2020", points: ["Led the VAS domain for five Telenor Asia business units: Grameenphone, Telenor Pakistan, Telenor Myanmar, Digi and dtac.", "Led CAPEX/OPEX planning across 15+ technology platforms.", "Led MNP solutioning and implementation across customer-facing IT systems, including VAS, MFS, Digital and IoT.", "Represented the VAS domain in the Local Architecture Forum and drove platform modernization and VAS virtualization initiatives."] },
+  { title: "Lead Engineer, VAS & MFS Planning", date: "July 2014 – October 2017", points: ["Led the Convergent VAS solution lifecycle from RFQ through solution assessment and implementation.", "Introduced SMS filtering for A2P SMS monetization.", "Led CAPEX planning for approximately 10 VAS platforms.", "Planned, designed, dimensioned and optimized platforms including SMSC, MMSC, VMS, MCA, RBT, ADC, mCentrex, LBS and USSD Gateway."] },
+  { title: "Senior System Engineer, VAS Planning", date: "December 2009 – July 2014", points: ["Planned, designed and dimensioned value-added service platforms.", "Supported new service platform integration and platform capacity, availability and technology evolution."] },
+  { title: "System Engineer", date: "August 2007 – November 2009", points: ["Analysed network KPIs and customer complaints to identify network faults and service-impacting issues.", "Performed end-to-end call-flow analysis and troubleshooting across ISUP, MAP, BICC and CAP signalling.", "Provided operational support for core and service platforms."] }
+];
+---
+<BaseLayout active="career" title="Career | Muhammad Shoeb Al Masum">
+  <section class="page-hero"><div class="container"><div class="eyebrow">Career journey</div><h1>Progressively broader technology responsibility.</h1><p>A career spanning core network operations, VAS platform engineering, regional domain leadership, digital engineering, solution architecture and enterprise transformation.</p></div></section>
+  <section class="section"><div class="container split">
+    <div>
+      <div class="timeline">
+        {roles.map((r)=><article class="timeline-item"><div class="timeline-meta">{r.date}</div><h3>{r.title}</h3><p>Grameenphone Ltd.</p><ul>{r.points.map(p=><li>{p}</li>)}</ul></article>)}
+      </div>
+    </div>
+    <aside>
+      <div class="card"><div class="card-kicker">Career themes</div><h3>From platform engineering to enterprise architecture</h3><p>My career has progressively expanded across platform lifecycle, domain technology leadership, cross-domain solution assessment and transformation architecture.</p><div class="tag-list"><span class="tag">Core Network</span><span class="tag">VAS / MFS</span><span class="tag">Digital Engineering</span><span class="tag">Solution Architecture</span><span class="tag">BSS Transformation</span></div></div>
+      <p class="note" style="margin-top:14px">Role titles and dates are presented as provided for this portfolio. Please verify against official employment records before public launch.</p>
+    </aside>
+  </div></section>
+</BaseLayout>
