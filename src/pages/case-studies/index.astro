@@ -1,0 +1,10 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { caseStudies } from "../../data/caseStudies";
+---
+<SiteLayout title="Architecture Portfolio" description="Selected telecom architecture case studies and vendor-neutral reference designs.">
+  <section class="page-hero"><div class="container"><p class="eyebrow">ARCHITECTURE PORTFOLIO / 03</p><h1>Complexity, translated<br/><em>into architecture.</em></h1><p class="page-lead">A growing collection of telecom architecture perspectives, experience areas and conceptual reference designs.</p></div></section>
+  <section class="section-pad"><div class="container"><div class="portfolio-note"><strong>How to read this portfolio</strong><p>Some entries are frameworks for documenting professional experience; others are explicitly labelled reference designs. They should not be interpreted as claims of sole ownership or disclosure of production architecture.</p></div>
+    <div class="portfolio-grid">{caseStudies.map((item, i) => <a class="portfolio-card" href={`/case-studies/${item.id}/`}><span class="portfolio-number">0{i+1}</span><span class="portfolio-category">{item.category}</span><h2>{item.title}</h2><p>{item.subtitle}</p><div class="tag-list"><span>{item.status === "reference-design" ? "Reference design" : "Experience area — details to verify"}</span></div><span class="text-link">View architecture brief ↗</span></a>)}</div>
+  </div></section>
+</SiteLayout>

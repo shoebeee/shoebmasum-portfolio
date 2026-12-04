@@ -1,0 +1,36 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { getCollection } from "astro:content";
+const posts = (await getCollection("insights", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const categories = [...new Set(posts.map((post) => post.data.category))];
+---
+<SiteLayout title="Technical Insights" description="Technical perspectives on telecom BSS, charging, architecture and digital transformation.">
+  <section class="page-hero"><div class="container"><p class="eyebrow">INSIGHTS / 04</p><h1>Thinking beyond<br/><em>the technology stack.</em></h1><p class="page-lead">Technical notes and original perspectives on telecom architecture, monetisation, digital platforms and transformation.</p></div></section>
+  <section class="section-pad"><div class="container">
+    <div class="insights-toolbar"><label class="search-box"><span>⌕</span><input id="article-search" type="search" placeholder="Search articles…" aria-label="Search articles"/></label><select id="category-filter" aria-label="Filter by category"><option value="">All categories</option>{categories.map((category) => <option value={category}>{category}</option>)}</select></div>
+    {posts.length ? <div class="insight-grid insight-grid-page" id="article-list">{posts.map((post) => <a class="insight-card searchable-card" data-title={post.data.title.toLowerCase()} data-description={post.data.description.toLowerCase()} data-category={post.data.category} href={`/insights/${post.id}/`}>
+      <div class="insight-meta"><span>{post.data.category}</span><time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" })}</time></div><h2>{post.data.title}</h2><p>{post.data.description}</p><div class="tag-list">{post.data.tags.map((tag) => <span>{tag}</span>)}</div><span class="text-link">Read article ↗</span>
+    </a>)}</div> : <div class="empty-state"><h2>The editorial platform is ready.</h2><p>The first article is in draft. Publish it by setting <code>draft: false</code> in its Markdown frontmatter.</p><p>New articles belong in <code>src/content/insights/</code>.</p></div>}
+    <p id="no-results" class="empty-state" hidden>No articles match your search.</p>
+  </div></section>
+  <script>
+    const search = document.querySelector<HTMLInputElement>("#article-search");
+    const filter = document.querySelector<HTMLSelectElement>("#category-filter");
+    const cards = [...document.querySelectorAll<HTMLElement>(".searchable-card")];
+    const empty = document.querySelector<HTMLElement>("#no-results");
+    const update = () => {
+      const q = search?.value.trim().toLowerCase() || "";
+      const category = filter?.value || "";
+      let visible = 0;
+      cards.forEach((card) => {
+        const match = (!q || `${card.dataset.title} ${card.dataset.description}`.includes(q)) && (!category || card.dataset.category === category);
+        card.hidden = !match;
+        if (match) visible++;
+      });
+      if (empty) empty.hidden = visible > 0;
+    };
+    search?.addEventListener("input", update);
+    filter?.addEventListener("change", update);
+  </script>
+</SiteLayout>
