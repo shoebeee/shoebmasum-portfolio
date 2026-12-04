@@ -1,17 +1,9 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-const groups = [
-  { title: "Telecom BSS & Digital Services", desc: "Charging and revenue management, VAS, MFS, digital services, service platforms and monetization solutions.", tags: ["Telecom BSS", "Charging Systems", "Revenue Management", "VAS", "MFS", "Digital Services"] },
-  { title: "Enterprise & Solution Architecture", desc: "End-to-end solution assessment, architecture design, cross-domain impact analysis, system dependencies, integration architecture and technical governance.", tags: ["Solution Architecture", "Enterprise Architecture", "E2E Solution Design", "Architecture Governance"] },
-  { title: "BSS Transformation & Product Architecture", desc: "Modernizing conventional product design and management approaches towards catalog-driven product architecture and order management.", tags: ["Product Catalog", "Product Architecture", "Order Management", "BSS Transformation"] },
-  { title: "Enterprise Integration", desc: "Integration platform assessment, API-led integration, enterprise application connectivity and interoperability considerations.", tags: ["iPaaS", "API Management", "Integration Architecture", "Enterprise Integration"] },
-  { title: "Standards & Architecture Frameworks", desc: "Applying standards-oriented thinking to domain architecture, information models and interoperable interfaces.", tags: ["TM Forum SID", "TM Forum ODA", "TM Forum Open APIs"] },
-  { title: "Technology & Platform Management", desc: "Platform lifecycle, CAPEX/OPEX considerations, vendor engagement, incident management, root cause analysis, security and operational governance.", tags: ["Technology Planning", "Vendor Evaluation", "Platform Lifecycle", "Technical Governance"] }
-];
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { expertise } from "../config/expertise";
 ---
-<BaseLayout active="expertise" title="Expertise | Muhammad Shoeb Al Masum">
-  <section class="page-hero"><div class="container"><div class="eyebrow">Expertise</div><h1>Domain depth meets architecture breadth.</h1><p>Core capabilities developed through telecom engineering, VAS/MFS platform planning, digital engineering and enterprise transformation responsibilities.</p></div></section>
-  <section class="section"><div class="container grid-2">
-    {groups.map((g,i)=><article class="card"><div class="card-kicker">Capability {String(i+1).padStart(2,"0")}</div><h3>{g.title}</h3><p>{g.desc}</p><div class="tag-list">{g.tags.map(t=><span class="tag">{t}</span>)}</div></article>)}
-  </div></section>
-</BaseLayout>
+<SiteLayout title="Areas of Expertise" description="BSS, charging, VAS, MFS, enterprise architecture, integration and telecom transformation expertise.">
+  <section class="page-hero"><div class="container"><p class="eyebrow">EXPERTISE / 02</p><h1>Connected domains.<br/><em>End-to-end perspective.</em></h1><p class="page-lead">Architecture capability across the business, platform, integration and transformation layers of a telecom operator.</p></div></section>
+  <section class="section-pad"><div class="container"><div class="expertise-grid expertise-page-grid">{expertise.map((item) => <article class="expertise-card"><span class="expertise-number">{item.number}</span><h2>{item.title}</h2><p>{item.description}</p><div class="tag-list">{item.tags.map((tag) => <span>{tag}</span>)}</div></article>)}</div></div></section>
+  <section class="section-pad muted-section"><div class="container split-callout"><div><p class="eyebrow">ARCHITECTURE PRINCIPLE</p><h2>Technology decisions must connect to business outcomes.</h2></div><p>Strong architecture is not a diagram alone. It clarifies ownership, interfaces, resilience, operational accountability, commercial impact and the path from current state to target state.</p></div></section>
+</SiteLayout>

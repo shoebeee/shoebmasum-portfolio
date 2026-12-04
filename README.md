@@ -1,89 +1,128 @@
-# Muhammad Shoeb Al Masum — Professional Portfolio
+# Shoeb Masum — Telecom Technology & Transformation Architect
 
-A lightweight, responsive Astro portfolio designed for a senior telecom technology and solution architecture professional.
+A static Astro portfolio and technical insights platform for `shoebmasum.me`.
 
 ## Stack
-- Astro (static site generation)
-- Custom responsive CSS (no UI framework required)
-- Astro Sitemap integration
-- GitHub Actions deployment to Cloudflare Pages
 
-## Local development
+- Astro 6 (static site generation)
+- TypeScript
+- Markdown content collection for articles
+- Cloudflare Workers static assets via Wrangler
+- No CMS, database, server runtime or third-party UI framework
 
-Requirements: Node.js 20.3+ (Node.js 22 recommended) and npm.
+## 1. Run locally
+
+Install Node.js 22.12.0 or later and npm.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Astro (usually http://localhost:4321).
+Open the local URL printed by Astro.
 
-Build and preview:
+## 2. Build and validate
 
 ```bash
 npm run check
 npm run build
-npm run preview
 ```
 
-The production site is generated in `dist/`.
+The production website is generated in `dist/`.
 
-## Deploy to Cloudflare Pages using GitHub Actions
+## 3. Cloudflare preview deployment
 
-1. Create a GitHub repository and push this project to the `main` branch.
-2. In Cloudflare, create a Pages project named `shoebmasum-portfolio` (or choose another name).
-   - Choose **Direct Upload** if prompted to create the project without connecting a Git provider.
-   - The GitHub Action will publish the `dist/` directory to that Pages project.
-3. Create a Cloudflare API token with permission to deploy to Cloudflare Pages.
-4. In GitHub repository → Settings → Secrets and variables → Actions:
-   - Add secret `CLOUDFLARE_API_TOKEN`
-   - Add secret `CLOUDFLARE_ACCOUNT_ID`
-   - Add repository variable `CF_PAGES_PROJECT` with your exact Cloudflare Pages project name.
-5. Push changes to `main`. GitHub Actions will install dependencies, build Astro and deploy `dist/` to Cloudflare Pages.
+**Important:** `wrangler.jsonc` intentionally uses the separate Worker name `shoebmasum-portfolio-preview`. Do not change this to your production Worker name during initial testing.
 
-You can also connect GitHub directly in Cloudflare Pages and let Cloudflare build on each push. If you use Cloudflare's native Git integration, configure:
-- Framework preset: Astro
+```bash
+npx wrangler login
+npm run deploy
+```
+
+This deploys the static build to the preview Worker. Confirm the preview site before changing production configuration.
+
+For GitHub-connected Cloudflare Workers Builds, use:
+
 - Build command: `npm run build`
-- Build output directory: `dist`
-- Node version: 22
+- Deploy command: `npx wrangler deploy`
+- Preview branch: `develop` (or your chosen development branch)
+- Production branch: `main`, only after approval
 
-Do not configure both GitHub Actions deployment and Cloudflare native Git deployment for the same production project unless you intentionally want two deployment mechanisms.
+Cloudflare dashboard settings may use different branch controls depending on the Workers Builds setup. Keep the preview project separate from the production project.
 
-## Custom domain
+## 4. Update your profile
 
-This project is configured for `https://shoebmasum.me`.
+Edit these files; they are the central source of truth:
 
-In Cloudflare Pages:
-1. Open the Pages project.
-2. Go to **Custom domains**.
-3. Add `shoebmasum.me`.
-4. Add `www.shoebmasum.me` if you want the www variant.
-5. Choose one canonical hostname and configure a redirect for the other.
+- `src/config/profile.ts` — name, title, introduction, contact and social links
+- `src/config/career.ts` — career chapters and chronology
+- `src/config/expertise.ts` — expertise areas
+- `src/config/homepage.ts` — homepage sections and default layout
+- `src/config/themes.ts` — available visual themes
+- `src/data/caseStudies.ts` — portfolio case studies
 
-The domain spelling used in this project is `shoebmasum.me` (without "al"), based on the latest domain name supplied by the site owner. Confirm this is the intended registered domain before publishing.
+**Accuracy note:** Career dates, job titles, project ownership and measurable outcomes are intentionally not invented. Review and replace every `VERIFY` or `TO BE ADDED` note before public launch.
 
-## Content and privacy review before public launch
+## 5. Publish an insight
 
-This site intentionally uses public-safe, high-level descriptions. It does not include internal architecture diagrams, confidential system names, vendor identities, partner identities, RFQ documents, commercial terms, private interfaces, security configurations or internal operational data.
+Create a Markdown file under `src/content/insights/`, for example:
 
-Before publishing, the owner should verify:
-- That the domain spelling is correct.
-- That all employment titles and dates match official records.
-- That quantitative statements (5 business units, 15+ platforms, approximately 10 platforms, 15+ systems/components) are approved for public disclosure.
-- That project descriptions do not disclose employer-confidential information.
-- That any personal contact details added later are intended for public display.
+`src/content/insights/my-new-article.md`
 
-## Editing content
+```yaml
+---
+title: "Your article title"
+description: "A concise summary of the article."
+pubDate: 2026-12-05
+category: "Telecom Architecture"
+tags:
+  - BSS
+  - Charging
+draft: true
+featured: false
+---
+```
 
-- Homepage: `src/pages/index.astro`
-- About: `src/pages/about.astro`
-- Expertise: `src/pages/expertise.astro`
-- Career: `src/pages/career.astro`
-- Case studies: `src/pages/work/`
-- Global design: `src/styles/global.css`
-- Site-wide navigation/footer: `src/layouts/BaseLayout.astro`
+Write the article below the frontmatter.
 
-## Notes
+- `draft: true` keeps the article out of the public site.
+- Change it to `draft: false` when ready to publish.
+- Commit to your preview branch and review the preview.
+- Merge to `main` only after approval.
 
-This is a static portfolio. It has no login, database, tracking scripts or contact-form backend. The contact section links to LinkedIn. Add an email address only if you explicitly want it publicly visible.
+## 6. Layouts and themes
+
+- Homepage layouts: Executive, Technical Expert, Editorial.
+- Visitor-selectable themes: Executive Navy, Corporate Light, Modern Dark, Warm Minimal.
+- The selected theme is stored in the visitor's browser using local storage.
+- Change the default homepage layout in `src/config/homepage.ts`.
+- Change theme palettes in `src/config/themes.ts`.
+
+## 7. Before launch checklist
+
+- [ ] Verify every employment title and date.
+- [ ] Replace all draft/placeholder achievements with approved facts.
+- [ ] Add a professional headshot in `public/images/` and update the profile config if desired.
+- [ ] Add only approved, public-safe architecture diagrams.
+- [ ] Verify contact email and LinkedIn URL.
+- [ ] Review all case studies for employer/vendor confidentiality.
+- [ ] Test mobile layout and all links.
+- [ ] Test `sitemap.xml`, `rss.xml` and `robots.txt`.
+- [ ] Confirm preview Worker is separate from the live production Worker.
+- [ ] Do not change DNS, Google email records or the production Worker as part of the preview deployment.
+
+## Project structure
+
+```text
+src/
+  components/
+  config/
+  content/insights/
+  data/
+  layouts/
+  pages/
+  styles/
+public/
+wrangler.jsonc
+astro.config.mjs
+```

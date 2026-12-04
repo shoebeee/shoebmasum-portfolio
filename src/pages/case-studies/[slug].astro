@@ -1,0 +1,19 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { caseStudies } from "../../data/caseStudies";
+export function getStaticPaths() {
+  return caseStudies.map((item) => ({ params: { slug: item.id }, props: { item } }));
+}
+const { item } = Astro.props;
+---
+<SiteLayout title={item.title} description={item.subtitle}>
+  <section class="page-hero"><div class="container"><a class="back-link" href="/case-studies/">← Architecture portfolio</a><p class="eyebrow">{item.category} / CASE STUDY</p><h1>{item.title}</h1><p class="page-lead">{item.subtitle}</p><div class="tag-list"><span>{item.relevance}</span><span>{item.status === "reference-design" ? "Conceptual reference design" : "Experience area · verify project details"}</span></div></div></section>
+  <section class="section-pad"><div class="container article-layout"><article class="article-body">
+    <h2>Overview</h2><p>{item.overview}</p>
+    <h2>Architecture challenge</h2><ul>{item.challenge.map((x) => <li>{x}</li>)}</ul>
+    <h2>Architecture building blocks</h2><div class="architecture-stack">{item.architecture.map((x, i) => <div class="architecture-layer"><span>0{i+1}</span><strong>{x}</strong></div>)}</div>
+    <h2>Key design considerations</h2><ul>{item.considerations.map((x) => <li>{x}</li>)}</ul>
+    <h2>What this demonstrates</h2><ul>{item.outcomes.map((x) => <li>{x}</li>)}</ul>
+    <div class="notice"><strong>Scope and confidentiality</strong><p>{item.confidentiality}</p></div>
+  </article><aside class="article-aside"><p class="eyebrow">ARCHITECTURE LENS</p><h3>{item.relevance}</h3><p>Business capability · System boundaries · Integration · Resilience · Governance</p><a class="button button-primary button-full" href="/contact/">Discuss architecture <span>↗</span></a></aside></div></section>
+</SiteLayout>
