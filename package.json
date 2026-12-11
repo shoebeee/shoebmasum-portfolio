@@ -1,22 +1,22 @@
 {
   "name": "shoebmasum-portfolio",
   "type": "module",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "wrangler deploy"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.0",
-    "astro": "^6.0.0"
+    "@astrojs/sitemap": "^3.6.0",
+    "astro": "^5.16.0"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.0",
+    "@astrojs/check": "^0.9.4",
     "typescript": "^5.8.3",
-    "wrangler": "^4.68.0"
+    "wrangler": "^4.20.0"
   }
 }

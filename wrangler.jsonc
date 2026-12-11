@@ -1,14 +1,9 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "shoebmasum-portfolio-preview",
-  "compatibility_date": "2026-12-05",
+  "name": "shoebmasum-portfolio",
+  "compatibility_date": "2026-12-11",
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
-  },
-  "observability": {
-    "enabled": true
-  },
-  "previews": {}
-
+  }
 }
