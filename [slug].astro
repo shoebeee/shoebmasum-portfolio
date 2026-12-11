@@ -1,0 +1,19 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate } from '../../utils/content';
+const today = new Date();
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.filter((p) => !p.data.draft && p.data.date.getTime() <= Date.now()).map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+<BaseLayout active="/projects/" title={project.data.title} description={project.data.description} socialImage={project.data.socialImage}>
+  <article class="article shell">
+    <header class="article-header"><a class="back-link" href="/projects/">← All projects</a><p class="eyebrow">{project.data.category}</p><h1>{project.data.title}</h1><p class="article-deck">{project.data.description}</p><p class="meta">{formatDate(project.data.date)}{project.data.role ? ` · ${project.data.role}` : ''}</p><div class="tag-row">{project.data.tags.map((tag) => <span>{tag}</span>)}</div></header>
+    <div class="prose article-body"><Content /></div>
+    <footer class="article-end"><a class="text-link" href="/projects/">← Back to all projects</a></footer>
+  </article>
+</BaseLayout>

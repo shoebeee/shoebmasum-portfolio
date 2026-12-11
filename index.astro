@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig, homeSections, curation } from '../config';
+import { formatDate, isPublished, readingTime } from '../utils/content';
+const today = new Date();
+const posts = (await getCollection('blog')).filter((post) => isPublished(post.data.pubDate, post.data.draft)).sort((a,b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const projects = (await getCollection('projects')).filter((project) => !project.data.draft && project.data.date.getTime() <= today.getTime()).sort((a,b) => b.data.date.getTime() - a.data.date.getTime());
+const featuredPosts = posts.filter((post) => post.data.featured).slice(0, curation.highlightedPosts);
+const featuredProjects = projects.filter((project) => project.data.featured).slice(0, curation.selectedProjects);
+const recentPosts = posts.slice(0, curation.recentPosts);
+---
+<BaseLayout active="/" title={`${siteConfig.name} — Telecom BSS & Transformation Architect`}>
+  {homeSections.showIntro && <section class="hero shell">
+    <div class="hero-copy">
+      <p class="eyebrow">Independent perspective · Telecom technology · Architecture</p>
+      <h1>Making complex technology ecosystems <em>work together.</em></h1>
+      <p class="hero-lede">I’m {siteConfig.name}, a telecom technology professional working across BSS transformation, solution architecture, digital platforms and enterprise integration.</p>
+      <div class="hero-links"><a class="text-link" href="/projects/">Explore selected work <span>↗</span></a><a class="text-link muted-link" href="/about/">More about me <span>↗</span></a></div>
+      <p class="hero-location">{siteConfig.location} <span>·</span> Grameenphone Ltd.</p>
+    </div>
+    <aside class="hero-aside">
+      <p class="eyebrow">Current focus</p>
+      <ul class="focus-list">
+        <li>Telecom BSS evolution & product architecture</li>
+        <li>Cross-domain solution architecture</li>
+        <li>Enterprise integration & iPaaS</li>
+        <li>Digital monetization & service platforms</li>
+      </ul>
+      {siteConfig.showResumeButton && <a class="download-link" href={siteConfig.resumeFile} download>Download CV <span>↓</span></a>}
+    </aside>
+  </section>}
+
+  {homeSections.showHighlightedPosts && <section class="section shell">
+    <div class="section-heading"><div><p class="eyebrow">Ideas & perspectives</p><h2>Highlighted writing</h2></div><a class="text-link" href="/blog/">All writing ↗</a></div>
+    {featuredPosts.length ? <div class="post-grid">{featuredPosts.map((post) => <article class="post-card"><p class="meta">{formatDate(post.data.pubDate)} <span>·</span> {readingTime(post.body)} min read</p><h3><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3><p>{post.data.description}</p><a class="card-arrow" href={`/blog/${post.id}/`} aria-label={`Read ${post.data.title}`}>Read article ↗</a></article>)}</div> : <p class="empty-note">New writing is being prepared. Published articles will appear here.</p>}
+  </section>}
+
+  {homeSections.showSelectedProjects && <section class="section shell section-border">
+    <div class="section-heading"><div><p class="eyebrow">Selected work</p><h2>Projects & case studies</h2></div><a class="text-link" href="/projects/">View all projects ↗</a></div>
+    {featuredProjects.length ? <div class="project-grid">{featuredProjects.map((project, i) => <article class="project-card"><p class="project-index">0{i + 1} <span>/{project.data.category}</span></p><h3><a href={`/projects/${project.id}/`}>{project.data.title}</a></h3><p>{project.data.description}</p><div class="tag-row">{project.data.tags.slice(0,3).map((tag) => <span>{tag}</span>)}</div><a class="card-arrow" href={`/projects/${project.id}/`}>View case study ↗</a></article>)}</div> : <p class="empty-note">Selected projects will appear here as they are published.</p>}
+  </section>}
+
+  {homeSections.showRecentPosts && <section class="section shell section-border">
+    <div class="section-heading"><div><p class="eyebrow">From the journal</p><h2>Recent writing</h2></div><a class="text-link" href="/blog/">Browse archive ↗</a></div>
+    {recentPosts.length ? <div class="recent-list">{recentPosts.map((post) => <article class="recent-row"><time>{formatDate(post.data.pubDate)}</time><div><h3><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3><p>{post.data.description}</p></div><span class="read-time">{readingTime(post.body)} min read</span></article>)}</div> : <p class="empty-note">The writing archive is currently being prepared.</p>}
+  </section>}
+  <section class="closing shell"><p class="eyebrow">A note on architecture</p><h2>Good architecture is more than a diagram. It is a shared understanding of how the business, systems and people fit together.</h2><a class="text-link" href="/about/">Read my approach ↗</a></section>
+</BaseLayout>

@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config';
+const strengths = ['Telecom BSS & digital services', 'Charging and revenue management', 'VAS & MFS platforms', 'Solution and enterprise architecture', 'Digital platform engineering', 'Enterprise integration & transformation', 'TM Forum SID / ODA principles', 'Technology lifecycle and vendor assessment'];
+const roles = [
+  { title: 'Senior Transformation Architect | Information Technology', date: 'Nov 2024 – Present', points: ['BSS transformation towards catalog-driven product design and order management.', 'iPaaS technical evaluation from RFQ through technical and partner assessment.', 'EOC/ECM integration for reporting and ODS.', 'Cross-domain solution architecture assessment, including a carrier-locked contract bundle spanning 15+ systems and partner components.'] },
+  { title: 'Senior Staff Engineer | Software Engineering – Digital', date: 'Aug 2023 – Nov 2024', points: ['Digital platform engineering across GP Website, GP Shop, FlexiPlan, API Gateway and related services.', 'Architecture, delivery planning, lifecycle management, vendor coordination and operational ownership.'] },
+  { title: 'Senior Lead Engineer | Architecture & Service Design', date: 'Sep 2020 – Jul 2023', points: ['Business analysis, end-to-end service design and solution architecture planning.', 'Technology assessment across device financing, digital payment reconciliation, contact centre and emerging technology initiatives.'] },
+  { title: 'Senior Lead Engineer | VAS Platforms', date: 'Nov 2017 – Aug 2020', points: ['VAS domain leadership across five Telenor Asia business units.', 'CAPEX/OPEX planning across 15+ platforms and MNP solutioning across VAS, MFS, digital and IoT systems.'] },
+  { title: 'Lead Engineer | VAS & MFS Planning', date: 'Jul 2014 – Oct 2017', points: ['Convergent VAS solution lifecycle, A2P SMS filtering for monetization and planning of major VAS platforms.'] },
+  { title: 'Senior System Engineer | VAS Planning', date: 'Dec 2009 – Jul 2014', points: ['VAS platform planning, design, dimensioning, service integration and capacity evolution.'] },
+  { title: 'System Engineer', date: 'Aug 2007 – Nov 2009', points: ['Network KPI and customer-complaint analysis, call-flow and signalling troubleshooting, and operational support.'] },
+];
+---
+<BaseLayout active="/about/" title="About" description="Professional background, career evolution and architecture interests of Muhammad Shoeb Al Masum.">
+  <section class="page-intro shell"><p class="eyebrow">About</p><h1>A career built at the intersection of telecom, platforms and architecture.</h1><p class="intro-lede">From telecom operations and VAS platform engineering to solution architecture, digital engineering and enterprise transformation.</p></section>
+  <section class="section shell about-layout">
+    <div class="prose">
+      <h2>Professional profile</h2>
+      <p>I am a telecom technology and transformation professional with a career spanning telecom platforms, VAS/MFS, charging and service integration, solution architecture, digital engineering and enterprise transformation.</p>
+      <p>My career has evolved from hands-on network and service-platform engineering into platform planning and regional domain responsibility, then into cross-domain solution architecture and senior digital platform engineering. In my current role as Senior Transformation Architect at Grameenphone, I focus on translating business needs into coherent technology direction across BSS, enterprise integration and digital capabilities.</p>
+      <p>My experience includes charging and service integration, MNP impact assessment, VAS platform modernization, digital channels and APIs, device-financing and payment-related solution assessment, iPaaS evaluation, EOC/ECM integration, product catalog evolution and architecture alignment with TM Forum SID and ODA principles.</p>
+      <p>I enjoy solving complex cross-domain challenges: understanding the business proposition, identifying impacted capabilities, assessing system dependencies and integration patterns, and aligning the solution with operational and long-term technology considerations.</p>
+      <h2>Architecture perspective</h2>
+      <p>Architecture should connect business intent with technology reality. It needs to account for domain boundaries, information models, integration, security, scalability, operational readiness and the ability to evolve without creating unnecessary complexity.</p>
+      <h2>Professional interests</h2>
+      <p>Telecom BSS evolution, catalog-driven product design, order management, charging and revenue management, digital monetization, API-led integration, cloud-native architecture and standards-aligned enterprise transformation.</p>
+      <h2>Career experience</h2>
+      <div class="role-timeline">{roles.map((role) => <article class="role-entry"><p class="meta">{role.date}</p><h3>{role.title}</h3><ul>{role.points.map((point) => <li>{point}</li>)}</ul></article>)}</div>
+      <h2>Education</h2>
+      <p>B.Sc. in Electrical & Electronic Engineering (EEE).</p>
+    </div>
+    <aside class="about-aside"><div class="aside-card"><p class="eyebrow">Current role</p><h3>Senior Transformation Architect</h3><p>Information Technology · Grameenphone Ltd.</p><div class="aside-rule"></div><p class="eyebrow">Based in</p><p>{siteConfig.location}</p>{siteConfig.showResumeButton && <a class="button button-dark" href={siteConfig.resumeFile} download>Download CV (PDF) ↓</a>}</div><div class="aside-card"><p class="eyebrow">Areas of focus</p><ul class="skill-list">{strengths.map((skill) => <li>{skill}</li>)}</ul></div></aside>
+  </section>
+</BaseLayout>

@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate } from '../../utils/content';
+const today = new Date();
+const projects = (await getCollection('projects')).filter((p) => !p.data.draft && p.data.date.getTime() <= today.getTime()).sort((a,b) => b.data.date.getTime() - a.data.date.getTime());
+---
+<BaseLayout active="/projects/" title="Projects & Case Studies" description="Selected telecom solution architecture, BSS transformation and enterprise integration case studies.">
+  <section class="page-intro shell"><p class="eyebrow">Selected work</p><h1>Projects & case studies</h1><p class="intro-lede">A public portfolio of architecture themes, technical assessments and transformation initiatives. Case studies are intentionally generalized to protect confidential information.</p></section>
+  <section class="section shell"><div class="archive-list">{projects.map((project, i) => <article class="archive-card"><p class="project-index">0{i + 1} <span>/{project.data.category}</span></p><div><p class="meta">{formatDate(project.data.date)}{project.data.role ? ` · ${project.data.role}` : ''}</p><h2><a href={`/projects/${project.id}/`}>{project.data.title}</a></h2><p>{project.data.description}</p><div class="tag-row">{project.data.tags.map((tag) => <span>{tag}</span>)}</div><a class="card-arrow" href={`/projects/${project.id}/`}>Explore case study ↗</a></div></article>)}</div></section>
+</BaseLayout>

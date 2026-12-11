@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shoebmasum.me/sitemap-index.xml

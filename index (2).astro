@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, isPublished, readingTime } from '../../utils/content';
+const posts = (await getCollection('blog')).filter((post) => isPublished(post.data.pubDate, post.data.draft)).sort((a,b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+---
+<BaseLayout active="/blog/" title="Writing & Notes" description="A chronological archive of writing on telecom BSS, solution architecture, digital platforms and enterprise transformation.">
+  <section class="page-intro shell"><p class="eyebrow">Writing & notes</p><h1>Ideas, patterns and perspectives.</h1><p class="intro-lede">A chronological collection of notes on telecom technology, solution architecture, digital platforms and enterprise transformation.</p></section>
+  <section class="section shell"><div class="recent-list">{posts.length ? posts.map((post) => <article class="recent-row"><time>{formatDate(post.data.pubDate)}</time><div><h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2><p>{post.data.description}</p><div class="tag-row">{post.data.tags.map((tag) => <span>{tag}</span>)}</div></div><span class="read-time">{readingTime(post.body)} min read</span></article>) : <div class="empty-state"><h2>Writing is in progress.</h2><p>Draft articles remain private until their publication date and draft status are updated.</p></div>}</div></section>
+</BaseLayout>

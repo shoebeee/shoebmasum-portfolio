@@ -1,128 +1,142 @@
-# Shoeb Masum — Telecom Technology & Transformation Architect
+# Muhammad Shoeb Al Masum — Astro Portfolio
 
-A static Astro portfolio and technical insights platform for `shoebmasum.me`.
+A minimalist, editorial-style, content-driven professional portfolio built with Astro 5 and deployed as a **Cloudflare Worker with Static Assets**.
 
-## Stack
+## Features
 
-- Astro 6 (static site generation)
-- TypeScript
-- Markdown content collection for articles
-- Cloudflare Workers static assets via Wrangler
-- No CMS, database, server runtime or third-party UI framework
+- Editorial, responsive layout with no manual theme switcher.
+- Set the default appearance in one place: `src/config.ts` (`theme: 'light'` or `'dark'`).
+- Home page with configurable intro, highlighted writing, selected projects and recent posts.
+- About page with professional profile and downloadable CV.
+- Projects archive and individual case-study pages.
+- Chronological blog archive and individual article pages.
+- `featured: true` frontmatter controls home-page curation.
+- Estimated reading time calculated automatically at 220 words/minute.
+- Future-dated and draft posts are excluded from the build until their publication date arrives and `draft: false`.
+- Navigation, footer links, resume path and visibility are managed in `src/config.ts`.
+- Per-page Open Graph and Twitter metadata with a default social preview image.
+- Automatic sitemap at `/sitemap-index.xml` via `@astrojs/sitemap`.
+- Cloudflare Worker deployment configuration targets the existing Worker name `shoebmasum-portfolio`.
 
-## 1. Run locally
+## Local development
 
-Install Node.js 22.12.0 or later and npm.
+Requirements: Node.js 20.3+ (Node.js 22 recommended) and npm.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Astro.
-
-## 2. Build and validate
+Build and validate:
 
 ```bash
 npm run check
 npm run build
 ```
 
-The production website is generated in `dist/`.
+Astro writes the static site to `dist/`.
 
-## 3. Cloudflare preview deployment
+## Deploy to the existing Cloudflare Worker
 
-**Important:** `wrangler.jsonc` intentionally uses the separate Worker name `shoebmasum-portfolio-preview`. Do not change this to your production Worker name during initial testing.
+This repository is configured for **Cloudflare Workers**, not Cloudflare Pages.
 
-```bash
-npx wrangler login
-npm run deploy
-```
-
-This deploys the static build to the preview Worker. Confirm the preview site before changing production configuration.
-
-For GitHub-connected Cloudflare Workers Builds, use:
-
+- Worker name: `shoebmasum-portfolio`
+- Wrangler configuration: `wrangler.jsonc`
+- Static assets directory: `./dist`
 - Build command: `npm run build`
 - Deploy command: `npx wrangler deploy`
-- Preview branch: `develop` (or your chosen development branch)
-- Production branch: `main`, only after approval
 
-Cloudflare dashboard settings may use different branch controls depending on the Workers Builds setup. Keep the preview project separate from the production project.
+For Cloudflare Workers Builds, connect this GitHub repository to the existing Worker and configure:
 
-## 4. Update your profile
+| Setting | Value |
+|---|---|
+| Production branch | `main` (or your actual production branch) |
+| Root directory | `/` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
 
-Edit these files; they are the central source of truth:
+Cloudflare's Git integration should build and deploy each push to the production branch. The `name` in `wrangler.jsonc` must remain the exact existing Worker name so the custom domain stays attached to the same Worker. Do not use `wrangler pages deploy` for this Worker project.
 
-- `src/config/profile.ts` — name, title, introduction, contact and social links
-- `src/config/career.ts` — career chapters and chronology
-- `src/config/expertise.ts` — expertise areas
-- `src/config/homepage.ts` — homepage sections and default layout
-- `src/config/themes.ts` — available visual themes
-- `src/data/caseStudies.ts` — portfolio case studies
+If Cloudflare requests a first-time authorization or account selection, follow the dashboard prompts. Do not add a second deployment workflow unless you intentionally want a separate deployment path.
 
-**Accuracy note:** Career dates, job titles, project ownership and measurable outcomes are intentionally not invented. Review and replace every `VERIFY` or `TO BE ADDED` note before public launch.
+## Site-wide configuration
 
-## 5. Publish an insight
+Edit `src/config.ts`:
 
-Create a Markdown file under `src/content/insights/`, for example:
+```ts
+export const siteConfig = {
+  // ...
+  theme: 'light', // or 'dark'
+  resumeFile: '/resume.pdf',
+  showResumeButton: true,
+};
 
-`src/content/insights/my-new-article.md`
+export const homeSections = {
+  showIntro: true,
+  showHighlightedPosts: true,
+  showSelectedProjects: true,
+  showRecentPosts: true,
+};
+```
+
+To hide the CV link, set `showResumeButton: false`. To replace the CV, put the new PDF in `public/` and update `resumeFile`.
+
+Edit `navigation` and `footerLinks` arrays in the same file to manage site links. Set `siteConfig.email` to a public email address if you want an Email link to appear in the footer. It is blank by default.
+
+## Add a blog post
+
+Create a Markdown file under `src/content/blog/`, for example `my-article.md`:
 
 ```yaml
 ---
-title: "Your article title"
-description: "A concise summary of the article."
-pubDate: 2026-12-05
-category: "Telecom Architecture"
-tags:
-  - BSS
-  - Charging
+title: Article title
+description: A concise summary for the archive and social previews.
+pubDate: 2027-01-15
+featured: true
 draft: true
-featured: false
+tags: [Architecture, Telecom]
 ---
+
+Your Markdown article...
 ```
 
-Write the article below the frontmatter.
+- `featured: true` adds the article to the highlighted home-page list (up to the configured limit).
+- `draft: true` keeps it unpublished.
+- Change to `draft: false` when approved.
+- A future `pubDate` keeps it out of the built site until a build occurs on or after that date.
+- Reading time is calculated automatically; do not add it manually.
 
-- `draft: true` keeps the article out of the public site.
-- Change it to `draft: false` when ready to publish.
-- Commit to your preview branch and review the preview.
-- Merge to `main` only after approval.
+Scheduled publishing is build-based, not a background scheduler. Configure a scheduled Cloudflare build or push/rebuild on or after the publication date if you want it to appear without a manual deployment.
 
-## 6. Layouts and themes
+## Add a project
 
-- Homepage layouts: Executive, Technical Expert, Editorial.
-- Visitor-selectable themes: Executive Navy, Corporate Light, Modern Dark, Warm Minimal.
-- The selected theme is stored in the visitor's browser using local storage.
-- Change the default homepage layout in `src/config/homepage.ts`.
-- Change theme palettes in `src/config/themes.ts`.
+Create a Markdown file under `src/content/projects/`:
 
-## 7. Before launch checklist
+```yaml
+---
+title: Project or case-study title
+description: Short summary.
+date: 2027-01-15
+category: Solution architecture
+featured: true
+draft: false
+tags: [BSS, Integration]
+role: Solution architecture
+---
 
-- [ ] Verify every employment title and date.
-- [ ] Replace all draft/placeholder achievements with approved facts.
-- [ ] Add a professional headshot in `public/images/` and update the profile config if desired.
-- [ ] Add only approved, public-safe architecture diagrams.
-- [ ] Verify contact email and LinkedIn URL.
-- [ ] Review all case studies for employer/vendor confidentiality.
-- [ ] Test mobile layout and all links.
-- [ ] Test `sitemap.xml`, `rss.xml` and `robots.txt`.
-- [ ] Confirm preview Worker is separate from the live production Worker.
-- [ ] Do not change DNS, Google email records or the production Worker as part of the preview deployment.
-
-## Project structure
-
-```text
-src/
-  components/
-  config/
-  content/insights/
-  data/
-  layouts/
-  pages/
-  styles/
-public/
-wrangler.jsonc
-astro.config.mjs
+Case-study content in Markdown...
 ```
+
+`featured: true` controls homepage curation. `draft: true` hides a project from public pages.
+
+## SEO and sitemap
+
+- Canonical URL, Open Graph and Twitter metadata are generated by the shared layout.
+- Default social preview: `public/og-default.png`.
+- Set `socialImage` in a post/project frontmatter to use a page-specific image under `public/`.
+- Sitemap index: `https://shoebmasum.me/sitemap-index.xml`.
+- `public/robots.txt` points crawlers to the sitemap.
+
+## Content review before publishing
+
+The initial blog entries are **drafts** and are not publicly generated. Review them, revise them in your own voice, and set `draft: false` when ready. Project summaries are deliberately high-level and anonymized. Verify all employment titles, dates and any quantified claims before public launch. The included `public/resume.pdf` is the current two-page CV supplied with this project; replace it whenever your resume changes.
