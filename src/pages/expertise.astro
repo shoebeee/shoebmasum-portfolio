@@ -1,9 +1,0 @@
----
-import SiteLayout from "../layouts/SiteLayout.astro";
-import { expertise } from "../config/expertise";
----
-<SiteLayout title="Areas of Expertise" description="BSS, charging, VAS, MFS, enterprise architecture, integration and telecom transformation expertise.">
-  <section class="page-hero"><div class="container"><p class="eyebrow">EXPERTISE / 02</p><h1>Connected domains.<br/><em>End-to-end perspective.</em></h1><p class="page-lead">Architecture capability across the business, platform, integration and transformation layers of a telecom operator.</p></div></section>
-  <section class="section-pad"><div class="container"><div class="expertise-grid expertise-page-grid">{expertise.map((item) => <article class="expertise-card"><span class="expertise-number">{item.number}</span><h2>{item.title}</h2><p>{item.description}</p><div class="tag-list">{item.tags.map((tag) => <span>{tag}</span>)}</div></article>)}</div></div></section>
-  <section class="section-pad muted-section"><div class="container split-callout"><div><p class="eyebrow">ARCHITECTURE PRINCIPLE</p><h2>Technology decisions must connect to business outcomes.</h2></div><p>Strong architecture is not a diagram alone. It clarifies ownership, interfaces, resilience, operational accountability, commercial impact and the path from current state to target state.</p></div></section>
-</SiteLayout>
