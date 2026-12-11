@@ -20,9 +20,10 @@ export const siteConfig = {
 };
 
 export const navigation = [
-  { label: 'About', href: '/about/' },
-  { label: 'Projects', href: '/projects/' },
-  { label: 'Writing', href: '/blog/' },
+  { label: 'Profile', href: '/about/' },
+  { label: 'Case Studies', href: '/projects/' },
+  { label: 'Insights', href: '/blog/' },
+  { label: 'Contact', href: '/#contact' },
 ] as const;
 
 export const footerLinks = [
