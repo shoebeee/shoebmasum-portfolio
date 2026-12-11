@@ -1,45 +1,60 @@
+
 ---
 import "../styles/global.css";
 import { profile } from "../config/profile";
 import { siteConfig } from "../config";
-import { themes } from "../config/themes";
-const { title = profile.headline, description = profile.executiveSummary, canonicalPath = Astro.url.pathname } = Astro.props;
+
+const {
+  title = profile.headline,
+  description = profile.executiveSummary,
+  canonicalPath = Astro.url.pathname
+} = Astro.props;
+
 const canonical = new URL(canonicalPath, profile.website).toString();
 ---
+
 <!doctype html>
-<html lang="en" data-theme="executive">
+<html lang="en" data-theme={siteConfig.theme}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
+
     <title>{title} · {profile.shortName}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#101e35" />
+
+    <meta name="theme-color" content="#ffffff" />
+
     <meta property="og:type" content="website" />
     <meta property="og:title" content={`${title} · ${profile.shortName}`} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+
     <meta name="twitter:card" content="summary_large_image" />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate" type="application/rss+xml" title={`${profile.shortName} — Insights`} href="/rss.xml" />
-    <script is:inline>
-      (() => {
-        try {
-          const saved = localStorage.getItem("sm-theme");
-          if (saved) document.documentElement.dataset.theme = saved;
-        } catch {}
-      })();
-    </script>
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${profile.shortName} — Insights`}
+      href="/rss.xml"
+    />
   </head>
+
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+
     <header class="site-header">
       <div class="container nav-wrap">
         <a class="brand" href="/" aria-label={`${profile.shortName} home`}>
           <span class="brand-mark">SM</span>
-          <span class="brand-copy"><strong>{profile.shortName}</strong><small>Technology · Architecture · Transformation</small></span>
+          <span class="brand-copy">
+            <strong>{profile.shortName}</strong>
+            <small>Technology · Architecture · Transformation</small>
+          </span>
         </a>
+
         <nav class="main-nav" aria-label="Main navigation">
           <a href="/#about">About</a>
           <a href="/career/">Career</a>
@@ -47,54 +62,85 @@ const canonical = new URL(canonicalPath, profile.website).toString();
           <a href="/case-studies/">Architecture</a>
           <a href="/insights/">Insights</a>
         </nav>
+
         <div class="nav-actions">
-          <label class="theme-control">
-            <span class="sr-only">Choose visual theme</span>
-            <select id="theme-select" aria-label="Choose visual theme">
-              {themes.map((theme) => <option value={theme.id}>{theme.name}</option>)}
-            </select>
-          </label>
-          <a class="nav-contact" href="/contact/">Let's connect <span aria-hidden="true">↗</span></a>
+          <a class="nav-contact" href="/contact/">
+            Let's connect <span aria-hidden="true">↗</span>
+          </a>
         </div>
-        <button class="mobile-menu" id="mobile-menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+        <button
+          class="mobile-menu"
+          id="mobile-menu"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          ☰
+        </button>
       </div>
+
       <div class="mobile-nav" id="mobile-nav">
-        <a href="/#about">About</a><a href="/career/">Career</a><a href="/expertise/">Expertise</a>
-        <a href="/case-studies/">Architecture</a><a href="/insights/">Insights</a><a href="/contact/">Contact</a>
+        <a href="/#about">About</a>
+        <a href="/career/">Career</a>
+        <a href="/expertise/">Expertise</a>
+        <a href="/case-studies/">Architecture</a>
+        <a href="/insights/">Insights</a>
+        <a href="/contact/">Contact</a>
       </div>
     </header>
-    <main id="main"><slot /></main>
+
+    <main id="main">
+      <slot />
+    </main>
+
     <footer class="site-footer">
       <div class="container footer-top">
         <div>
-          <a class="brand footer-brand" href="/"><span class="brand-mark">SM</span><span class="brand-copy"><strong>{profile.shortName}</strong><small>{profile.headline}</small></span></a>
-          <p class="footer-note">Independent perspectives on telecom technology, architecture and transformation.</p>
+          <a class="brand footer-brand" href="/">
+            <span class="brand-mark">SM</span>
+            <span class="brand-copy">
+              <strong>{profile.shortName}</strong>
+              <small>{profile.headline}</small>
+            </span>
+          </a>
+
+          <p class="footer-note">
+            Independent perspectives on telecom technology,
+            architecture and transformation.
+          </p>
         </div>
+
         <div class="footer-links">
           <a href="/case-studies/">Architecture portfolio</a>
           <a href="/insights/">Technical insights</a>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn ↗
+          </a>
           <a href="/rss.xml">RSS feed</a>
         </div>
       </div>
+
       <div class="container footer-bottom">
         <span>© {new Date().getFullYear()} {profile.name}</span>
         <span>Built with Astro · Hosted on Cloudflare</span>
       </div>
     </footer>
 
+    <script>
+      const menuButton =
+        document.querySelector<HTMLButtonElement>("#mobile-menu");
 
+      const mobileNav =
+        document.querySelector<HTMLElement>("#mobile-nav");
 
-  const menuButton = document.querySelector("#mobile-menu");
-  const mobileNav = document.querySelector("#mobile-nav");
+      menuButton?.addEventListener("click", () => {
+        const expanded =
+          menuButton.getAttribute("aria-expanded") === "true";
 
-  menuButton?.addEventListener("click", () => {
-    const expanded = menuButton.getAttribute("aria-expanded") === "true";
-
-    menuButton.setAttribute("aria-expanded", String(!expanded));
-    mobileNav?.classList.toggle("is-open", !expanded);
-  });
-</script>
-
+        menuButton.setAttribute("aria-expanded", String(!expanded));
+        mobileNav?.classList.toggle("is-open", !expanded);
+      });
+    </script>
   </body>
 </html>
