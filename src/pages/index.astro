@@ -1,55 +1,179 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ArchitectureMap from '../components/ArchitectureMap.astro';
 import { siteConfig, homeSections, curation } from '../config';
 import { formatDate, isPublished, readingTime } from '../utils/content';
+
 const today = new Date();
-const posts = (await getCollection('blog')).filter((post) => isPublished(post.data.pubDate, post.data.draft)).sort((a,b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
-const projects = (await getCollection('projects')).filter((project) => !project.data.draft && project.data.date.getTime() <= today.getTime()).sort((a,b) => b.data.date.getTime() - a.data.date.getTime());
+const posts = (await getCollection('blog'))
+  .filter((post) => isPublished(post.data.pubDate, post.data.draft))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const projects = (await getCollection('projects'))
+  .filter((project) => !project.data.draft && project.data.date.getTime() <= today.getTime())
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const featuredPosts = posts.filter((post) => post.data.featured).slice(0, curation.highlightedPosts);
 const featuredProjects = projects.filter((project) => project.data.featured).slice(0, curation.selectedProjects);
-const recentPosts = posts.slice(0, curation.recentPosts);
 ---
 <BaseLayout active="/" title={`${siteConfig.name} — Telecom BSS & Transformation Architect`}>
-  {homeSections.showIntro && <section class="hero shell">
-    <div class="hero-copy">
-      <p class="eyebrow">Telecom technology · Solution architecture · Transformation</p>
-      <h1>Making complex technology ecosystems <em>work together.</em></h1>
-      <p class="hero-lede">I’m {siteConfig.name}, a telecom technology professional working across BSS transformation, solution architecture, digital platforms and enterprise integration.</p>
-      <div class="hero-links"><a class="text-link" href="/about/">Explore my experience <span>↗</span></a><a class="text-link muted-link" href="/blog/">Read my thinking <span>↗</span></a></div>
-      <p class="hero-location">{siteConfig.location} <span>·</span> Grameenphone Ltd.</p>
+  {homeSections.showIntro && <section class="hero-band">
+    <div class="shell hero">
+      <div class="hero-copy">
+        <p class="eyebrow eyebrow-light">Telecom technology · Solution architecture · Transformation</p>
+        <h1>Connecting business ambition with <em>technology that delivers.</em></h1>
+        <p class="hero-lede">I’m {siteConfig.name}, a technology architect working across telecom BSS, digital platforms and enterprise transformation. I turn complex business needs into clear, connected and practical technology solutions.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="/projects/">Explore selected work <span>↗</span></a>
+          <a class="button button-ghost" href="/about/">My experience <span>↗</span></a>
+        </div>
+        <div class="hero-meta">
+          <span><i class="meta-dot"></i>{siteConfig.location}</span>
+          <span>Senior Transformation Architect · Grameenphone</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <ArchitectureMap />
+        <p class="visual-note">A connected view of the telecom technology landscape</p>
+      </div>
     </div>
-    <aside class="hero-aside">
-      <p class="eyebrow">Areas of focus</p>
-      <ul class="focus-list">
-        <li>Telecom BSS & charging evolution</li>
-        <li>VAS & mobile financial services</li>
-        <li>Solution & enterprise architecture</li>
-        <li>Digital platforms & transformation</li>
-      </ul>
-      {siteConfig.showResumeButton && <a class="download-link" href={siteConfig.resumeFile} download>Download CV <span>↓</span></a>}
-    </aside>
   </section>}
-  {homeSections.showSelectedProjects && <section class="section shell">
-    <div class="section-heading"><div><p class="eyebrow">Experience in practice</p><h2>Selected work</h2></div><a class="text-link" href="/projects/">Explore projects ↗</a></div>
-    {featuredProjects.length ? <div class="project-grid">{featuredProjects.map((project, i) => <article class="project-card"><p class="project-index">0{i + 1} <span>/{project.data.category}</span></p><h3><a href={`/projects/${project.id}/`}>{project.data.title}</a></h3><p>{project.data.description}</p><div class="tag-row">{project.data.tags.slice(0,3).map((tag) => <span>{tag}</span>)}</div><a class="card-arrow" href={`/projects/${project.id}/`}>View case study ↗</a></article>)}</div> : <p class="empty-note">Selected projects and case studies are being curated.</p>}
-  </section>}
-  <section class="section shell section-border">
-    <div class="section-heading"><div><p class="eyebrow">A career in progress</p><h2>From engineering to transformation</h2></div><a class="text-link" href="/about/">My career journey ↗</a></div>
-    <div class="career-steps">
-      <div><b>01</b><span>Telecom engineering & operations</span></div>
-      <div><b>02</b><span>VAS & MFS platform expertise</span></div>
-      <div><b>03</b><span>Solution architecture & digital platforms</span></div>
-      <div><b>04</b><span>BSS & technology transformation</span></div>
+
+  <section class="domain-ribbon shell" aria-label="Professional focus">
+    <span class="ribbon-label">FOCUS AREAS</span>
+    <span>BSS & CHARGING</span>
+    <i></i>
+    <span>VAS & MFS</span>
+    <i></i>
+    <span>SOLUTION ARCHITECTURE</span>
+    <i></i>
+    <span>TRANSFORMATION</span>
+  </section>
+
+  <section class="section shell">
+    <div class="section-intro">
+      <div>
+        <p class="eyebrow">What I bring</p>
+        <h2>Architecture shaped by business context and engineering reality.</h2>
+      </div>
+      <p class="section-summary">I work across business domains, platforms and delivery teams to make complex change understandable, achievable and sustainable.</p>
+    </div>
+    <div class="capability-grid">
+      <article class="capability-card">
+        <span class="capability-number">01 / DOMAIN</span>
+        <h3>Telecom platforms</h3>
+        <p>Deep experience across BSS, charging, VAS and mobile financial services — understanding how customer propositions translate into platform capabilities.</p>
+        <div class="capability-tags"><span>BSS</span><span>Charging</span><span>VAS</span><span>MFS</span></div>
+      </article>
+      <article class="capability-card">
+        <span class="capability-number">02 / ARCHITECTURE</span>
+        <h3>End-to-end solution design</h3>
+        <p>Connecting business journeys to applications, information, interfaces and operational responsibilities across multiple technology domains.</p>
+        <div class="capability-tags"><span>Solution design</span><span>Integration</span><span>APIs</span></div>
+      </article>
+      <article class="capability-card">
+        <span class="capability-number">03 / CHANGE</span>
+        <h3>Technology transformation</h3>
+        <p>Shaping platform evolution through architecture assessment, technology evaluation, lifecycle thinking and alignment with enterprise direction.</p>
+        <div class="capability-tags"><span>Modernization</span><span>iPaaS</span><span>TM Forum</span></div>
+      </article>
     </div>
   </section>
-  {homeSections.showHighlightedPosts && <section class="section shell section-border">
-    <div class="section-heading"><div><p class="eyebrow">Ideas & perspectives</p><h2>Highlighted writing</h2></div><a class="text-link" href="/blog/">All writing ↗</a></div>
-    {featuredPosts.length ? <div class="post-grid">{featuredPosts.map((post) => <article class="post-card"><p class="meta">{formatDate(post.data.pubDate)} <span>·</span> {readingTime(post.body)} min read</p><h3><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3><p>{post.data.description}</p><a class="card-arrow" href={`/blog/${post.id}/`}>Read article ↗</a></article>)}</div> : <p class="empty-note">Technical articles and architecture perspectives will appear here.</p>}
+
+  {homeSections.showSelectedProjects && <section class="work-section">
+    <div class="shell section">
+      <div class="section-intro">
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h2>Architecture in practice.</h2>
+        </div>
+        <div class="section-summary-wrap">
+          <p class="section-summary">A selection of architecture themes, platform assessments and transformation initiatives. Each case study is intentionally generalized to protect confidential information.</p>
+          <a class="text-link" href="/projects/">View all case studies <span>↗</span></a>
+        </div>
+      </div>
+      {featuredProjects.length ? <div class="case-grid">
+        {featuredProjects.map((project, i) => <article class="case-card">
+          <div class="case-topline"><span class="case-index">0{i + 1}</span><span class="case-category">{project.data.category}</span></div>
+          <h3><a href={`/projects/${project.id}/`}>{project.data.title}</a></h3>
+          <p>{project.data.description}</p>
+          <div class="case-tags">{project.data.tags.slice(0, 3).map((tag) => <span>{tag}</span>)}</div>
+          <a class="case-link" href={`/projects/${project.id}/`}>Read case study <span>↗</span></a>
+        </article>)}
+      </div> : <p class="empty-note">Selected case studies are being prepared.</p>}
+    </div>
   </section>}
-  {homeSections.showRecentPosts && recentPosts.length > 0 && <section class="section shell section-border">
-    <div class="section-heading"><div><p class="eyebrow">The journal</p><h2>Recent writing</h2></div><a class="text-link" href="/blog/">Browse archive ↗</a></div>
-    <div class="recent-list">{recentPosts.map((post) => <article class="recent-row"><time>{formatDate(post.data.pubDate)}</time><div><h3><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3><p>{post.data.description}</p></div><span class="read-time">{readingTime(post.body)} min read</span></article>)}</div>
-  </section>}
-  <section class="closing shell"><p class="eyebrow">Architecture perspective</p><h2>Good architecture is more than a diagram. It is a shared understanding of how business, systems and people fit together.</h2><a class="text-link" href="/about/">Read my approach ↗</a></section>
+
+  <section class="section shell career-section">
+    <div class="section-intro">
+      <div>
+        <p class="eyebrow">Career progression</p>
+        <h2>One career. Multiple technology perspectives.</h2>
+      </div>
+      <div class="section-summary-wrap">
+        <p class="section-summary">My experience has grown from hands-on telecom engineering into domain leadership, solution architecture and enterprise transformation.</p>
+        <a class="text-link" href="/about/#career">Explore the full career timeline <span>↗</span></a>
+      </div>
+    </div>
+    <div class="career-track">
+      <article class="career-stage">
+        <span class="stage-year">2007 — 2014</span>
+        <span class="stage-marker">01</span>
+        <h3>Engineering foundations</h3>
+        <p>Telecom operations, network and service-platform engineering, troubleshooting and service performance.</p>
+      </article>
+      <article class="career-stage">
+        <span class="stage-year">2014 — 2020</span>
+        <span class="stage-marker">02</span>
+        <h3>VAS & MFS platforms</h3>
+        <p>Platform planning, domain expertise, service integration and multi-market technology responsibilities.</p>
+      </article>
+      <article class="career-stage">
+        <span class="stage-year">2020 — 2024</span>
+        <span class="stage-marker">03</span>
+        <h3>Solution & digital architecture</h3>
+        <p>Cross-domain solution design, digital platforms, APIs and technology assessment.</p>
+      </article>
+      <article class="career-stage">
+        <span class="stage-year">2024 — PRESENT</span>
+        <span class="stage-marker">04</span>
+        <h3>Transformation architecture</h3>
+        <p>BSS evolution, enterprise integration and strategic technology alignment.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="insights-band">
+    <div class="shell section">
+      <div class="section-intro">
+        <div>
+          <p class="eyebrow eyebrow-light">Thinking & perspectives</p>
+          <h2>Ideas for building technology that lasts.</h2>
+        </div>
+        <div class="section-summary-wrap">
+          <p class="section-summary">Notes on the architecture decisions, platform patterns and industry shifts shaping the next generation of telecom services.</p>
+          <a class="text-link text-link-light" href="/blog/">Visit the insights journal <span>↗</span></a>
+        </div>
+      </div>
+      {featuredPosts.length ? <div class="insight-list">
+        {featuredPosts.map((post) => <article class="insight-row">
+          <div><span class="insight-date">{formatDate(post.data.pubDate)}</span><span class="insight-reading">{readingTime(post.body)} MIN READ</span></div>
+          <h3><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3>
+          <a class="insight-arrow" href={`/blog/${post.id}/`} aria-label={`Read ${post.data.title}`}>↗</a>
+        </article>)}
+      </div> : <div class="insight-pillars">
+        <article><span>01</span><h3>Platform strategy</h3><p>How product, charging and service platforms evolve together.</p></article>
+        <article><span>02</span><h3>Architecture practice</h3><p>Designing clear boundaries, dependable integrations and coherent solutions.</p></article>
+        <article><span>03</span><h3>Transformation thinking</h3><p>Making technology change practical, governed and sustainable.</p></article>
+      </div>}
+    </div>
+  </section>
+
+  <section class="contact-section shell" id="contact">
+    <div>
+      <p class="eyebrow">Professional connection</p>
+      <h2>Working through a complex technology challenge?</h2>
+      <p class="contact-copy">I’m always interested in thoughtful conversations about telecom architecture, BSS evolution and technology transformation.</p>
+    </div>
+    <a class="button button-dark" href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span>↗</span></a>
+  </section>
 </BaseLayout>
