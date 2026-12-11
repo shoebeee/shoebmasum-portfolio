@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import { profile } from "../config/profile";
+import { siteConfig } from "../config";
 import { themes } from "../config/themes";
 const { title = profile.headline, description = profile.executiveSummary, canonicalPath = Astro.url.pathname } = Astro.props;
 const canonical = new URL(canonicalPath, profile.website).toString();
@@ -82,32 +83,7 @@ const canonical = new URL(canonicalPath, profile.website).toString();
       </div>
     </footer>
 
-<script>
-  const themeSelect = document.querySelector<HTMLSelectElement>("#theme-select");
-  const validThemes = ["executive", "light", "dark", "warm"];
 
-  const applyTheme = (theme: string) => {
-    if (!validThemes.includes(theme)) return;
-
-    document.documentElement.dataset.theme = theme;
-
-    try {
-      localStorage.setItem("sm-theme", theme);
-    } catch {}
-
-    if (themeSelect) {
-      themeSelect.value = theme;
-    }
-  };
-
-  if (themeSelect) {
-    themeSelect.value =
-      document.documentElement.dataset.theme || "executive";
-
-    themeSelect.addEventListener("change", () => {
-      applyTheme(themeSelect.value);
-    });
-  }
 
   const menuButton = document.querySelector("#mobile-menu");
   const mobileNav = document.querySelector("#mobile-nav");
