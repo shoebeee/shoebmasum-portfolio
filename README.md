@@ -1,4 +1,4 @@
-# Muhammad Shoeb Al Masum — Astro Portfolio
+# Muhammad Shoeb Al Masum — Astro Portfolio Edit for build failure cause identification
 
 A minimalist, editorial-style, content-driven professional portfolio built with Astro 5 and deployed as a **Cloudflare Worker with Static Assets**.
 
