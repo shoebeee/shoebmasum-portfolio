@@ -1,13 +1,13 @@
 # Muhammad Shoeb Al Masum — Astro Portfolio Edit for build failure cause identification
 
-A minimalist, editorial-style, content-driven professional portfolio built with Astro 5 and deployed as a **Cloudflare Worker with Static Assets**.
+A premium, editorial executive portfolio for telecom technology and solution architecture, built with Astro 5 and deployed as a **Cloudflare Worker with Static Assets**.
 
 ## Features
 
-- Editorial, responsive layout with no manual theme switcher.
+- Premium executive portfolio design with responsive navigation and a custom telecom architecture SVG visual.
 - Set the default appearance in one place: `src/config.ts` (`theme: 'light'` or `'dark'`).
-- Home page with configurable intro, highlighted writing, selected projects and recent posts.
-- About page with professional profile and downloadable CV.
+- Architecture-led homepage with capabilities, selected case studies, career progression and thought leadership.
+- Profile page with professional background, career timeline and downloadable CV.
 - Projects archive and individual case-study pages.
 - Chronological blog archive and individual article pages.
 - `featured: true` frontmatter controls home-page curation.
