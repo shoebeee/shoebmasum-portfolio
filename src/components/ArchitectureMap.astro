@@ -1,0 +1,81 @@
+---
+const nodes = [
+  { x: 34, y: 82, label: 'CUSTOMER &', second: 'DIGITAL CHANNELS' },
+  { x: 270, y: 28, label: 'PRODUCT &', second: 'OFFER CATALOG' },
+  { x: 270, y: 160, label: 'ORDER &', second: 'FULFILMENT' },
+  { x: 506, y: 82, label: 'CHARGING &', second: 'REVENUE' },
+  { x: 270, y: 306, label: 'INTEGRATION', second: 'FABRIC' },
+  { x: 506, y: 306, label: 'DATA &', second: 'ASSURANCE' },
+];
+---
+<div class="architecture-visual" aria-label="Illustrative telecom architecture map">
+  <div class="architecture-visual-head">
+    <span>TELECOM ARCHITECTURE</span>
+    <span class="visual-status"><i></i> DOMAIN VIEW</span>
+  </div>
+  <svg viewBox="0 0 720 430" role="img" aria-labelledby="architecture-title architecture-desc">
+    <title id="architecture-title">Connected telecom technology domains</title>
+    <desc id="architecture-desc">A conceptual diagram connecting digital channels, product and offer catalog, order fulfilment, charging, integration, and data assurance.</desc>
+    <defs>
+      <pattern id="blueprint-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+        <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(190,210,232,.10)" stroke-width="1"/>
+      </pattern>
+      <linearGradient id="node-fill" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#243c59"/>
+        <stop offset="100%" stop-color="#192d45"/>
+      </linearGradient>
+    </defs>
+    <rect x="0" y="0" width="720" height="430" rx="12" fill="url(#blueprint-grid)"/>
+    <g fill="none" stroke="#7796b7" stroke-opacity=".65" stroke-width="1.4">
+      <path d="M198 112 H234 V74 H270"/>
+      <path d="M198 126 H234 V206 H270"/>
+      <path d="M450 74 H478 V112 H506"/>
+      <path d="M450 206 H478 V126 H506"/>
+      <path d="M360 112 V160"/>
+      <path d="M360 248 V306"/>
+      <path d="M450 350 H506"/>
+      <path d="M198 350 H234 V350 H270"/>
+      <path d="M598 156 V220 H598 V306"/>
+      <path d="M122 156 V220 H122 V306 H270"/>
+    </g>
+    <g fill="#c1a779">
+      <circle cx="234" cy="112" r="3.5"/><circle cx="234" cy="126" r="3.5"/>
+      <circle cx="478" cy="112" r="3.5"/><circle cx="478" cy="126" r="3.5"/>
+      <circle cx="360" cy="160" r="3.5"/><circle cx="360" cy="306" r="3.5"/>
+      <circle cx="478" cy="350" r="3.5"/>
+    </g>
+    <g>
+      <rect x="34" y="82" width="164" height="74" rx="7" fill="url(#node-fill)" stroke="#7897b8" stroke-opacity=".75"/>
+      <rect x="270" y="28" width="180" height="84" rx="7" fill="url(#node-fill)" stroke="#7897b8" stroke-opacity=".75"/>
+      <rect x="270" y="160" width="180" height="88" rx="7" fill="#294767" stroke="#c1a779" stroke-opacity=".9"/>
+      <rect x="506" y="82" width="180" height="74" rx="7" fill="url(#node-fill)" stroke="#7897b8" stroke-opacity=".75"/>
+      <rect x="270" y="306" width="180" height="88" rx="7" fill="url(#node-fill)" stroke="#7897b8" stroke-opacity=".75"/>
+      <rect x="506" y="306" width="180" height="88" rx="7" fill="url(#node-fill)" stroke="#7897b8" stroke-opacity=".75"/>
+    </g>
+    <g fill="#e9eef4" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.2">
+      <text x="52" y="112">CUSTOMER &</text><text x="52" y="132">DIGITAL CHANNELS</text>
+      <text x="288" y="61">PRODUCT &</text><text x="288" y="81">OFFER CATALOG</text>
+      <text x="288" y="195">ORDER &</text><text x="288" y="215">FULFILMENT</text>
+      <text x="524" y="112">CHARGING &</text><text x="524" y="132">REVENUE</text>
+      <text x="288" y="341">INTEGRATION</text><text x="288" y="361">FABRIC</text>
+      <text x="524" y="341">DATA &</text><text x="524" y="361">ASSURANCE</text>
+    </g>
+    <g fill="#a9bfd5" font-family="Inter, Arial, sans-serif" font-size="9" letter-spacing="1">
+      <text x="52" y="146">EXPERIENCE</text>
+      <text x="288" y="95">COMMERCIAL</text>
+      <text x="288" y="231">ORCHESTRATION</text>
+      <text x="524" y="146">MONETIZATION</text>
+      <text x="288" y="377">APIs · EVENTS · SERVICES</text>
+      <text x="524" y="377">INSIGHT</text>
+    </g>
+    <g fill="#c1a779">
+      <circle cx="180" cy="96" r="2.5"/><circle cx="432" cy="42" r="2.5"/>
+      <circle cx="432" cy="174" r="2.5"/><circle cx="668" cy="96" r="2.5"/>
+      <circle cx="432" cy="320" r="2.5"/><circle cx="668" cy="320" r="2.5"/>
+    </g>
+  </svg>
+  <div class="architecture-visual-foot">
+    <span>BUSINESS CAPABILITIES</span>
+    <span>SYSTEMS · DATA · INTEGRATION</span>
+  </div>
+</div>
