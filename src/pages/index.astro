@@ -1,179 +1,184 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ArchitectureMap from '../components/ArchitectureMap.astro';
-import { siteConfig, homeSections, curation } from '../config';
+import { siteConfig } from '../config';
 import { formatDate, isPublished, readingTime } from '../utils/content';
 
 const today = new Date();
-const posts = (await getCollection('blog'))
-  .filter((post) => isPublished(post.data.pubDate, post.data.draft))
-  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 const projects = (await getCollection('projects'))
-  .filter((project) => !project.data.draft && project.data.date.getTime() <= today.getTime())
+  .filter((item) => !item.data.draft && item.data.date.getTime() <= today.getTime())
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-const featuredPosts = posts.filter((post) => post.data.featured).slice(0, curation.highlightedPosts);
-const featuredProjects = projects.filter((project) => project.data.featured).slice(0, curation.selectedProjects);
+const posts = (await getCollection('blog'))
+  .filter((item) => isPublished(item.data.pubDate, item.data.draft))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 3);
+
+const experience = [
+  { role: 'Senior Transformation Architect', team: 'Information Technology · Grameenphone Ltd.', date: 'Nov 2024 – Present', summary: 'Driving architecture thinking across BSS transformation, enterprise integration and cross-domain technology initiatives.', highlights: ['BSS transformation towards catalog-driven product design and order management.', 'Technical evaluation of iPaaS platforms, including RFQ, technical assessment and partner evaluation.', 'Cross-domain solution assessment for complex propositions spanning multiple systems and partner components.', 'Enterprise integration initiatives involving EOC/ECM, reporting and operational data capabilities.'], tags: ['BSS Transformation', 'Solution Architecture', 'iPaaS', 'Enterprise Integration'] },
+  { role: 'Senior Staff Engineer', team: 'Software Engineering – Digital · Grameenphone Ltd.', date: 'Aug 2023 – Nov 2024', summary: 'Digital platform engineering across customer-facing channels and shared technology services.', highlights: ['Architecture and delivery planning across GP Website, GP Shop, FlexiPlan and API Gateway.', 'Technology lifecycle management, vendor coordination and operational ownership.'], tags: ['Digital Platforms', 'API Gateway', 'Engineering'] },
+  { role: 'Senior Lead Engineer', team: 'Architecture & Service Design · Grameenphone Ltd.', date: 'Sep 2020 – Jul 2023', summary: 'Business analysis and end-to-end service design across a broad range of digital and enterprise initiatives.', highlights: ['Solution architecture planning and technology assessment.', 'Assessment of device financing, digital payment reconciliation and contact-centre initiatives.'], tags: ['Service Design', 'Architecture', 'Technology Assessment'] },
+  { role: 'Senior Lead Engineer', team: 'VAS Platforms · Grameenphone Ltd.', date: 'Nov 2017 – Aug 2020', summary: 'VAS domain leadership and platform planning across Telenor Asia business units.', highlights: ['Domain responsibilities across five business units.', 'CAPEX/OPEX planning across 15+ platforms and MNP solution assessment across VAS, MFS, digital and IoT systems.'], tags: ['VAS', 'MFS', 'MNP', 'Platform Strategy'] },
+  { role: 'Lead Engineer', team: 'VAS & MFS Planning · Grameenphone Ltd.', date: 'Jul 2014 – Oct 2017', summary: 'Convergent VAS solution lifecycle, A2P SMS monetization and planning of major service platforms.', highlights: ['Platform planning and lifecycle management across VAS and MFS services.', 'A2P SMS filtering and monetization initiatives.'], tags: ['VAS', 'MFS', 'A2P SMS'] },
+  { role: 'Senior System Engineer', team: 'VAS Planning · Grameenphone Ltd.', date: 'Dec 2009 – Jul 2014', summary: 'VAS platform planning, design, dimensioning, service integration and capacity evolution.', highlights: ['Platform design and dimensioning.', 'Service integration and capacity planning.'], tags: ['Platform Engineering', 'Service Integration'] },
+  { role: 'System Engineer', team: 'Grameenphone Ltd.', date: 'Aug 2007 – Nov 2009', summary: 'Early-career foundation in telecom operations, network performance and service troubleshooting.', highlights: ['Network KPI and customer-complaint analysis.', 'Call-flow and signalling troubleshooting and operational support.'], tags: ['Telecom Operations', 'Network KPIs'] },
+];
+const skills = ['Telecom BSS & digital services', 'Charging & revenue management', 'VAS & MFS platforms', 'Solution architecture', 'Enterprise integration', 'Product catalog & order management', 'API-led architecture', 'Technology evaluation', 'TM Forum SID / ODA principles', 'Digital platform engineering'];
 ---
-<BaseLayout active="/" title={`${siteConfig.name} — Telecom BSS & Transformation Architect`}>
-  {homeSections.showIntro && <section class="hero-band">
-    <div class="shell hero">
-      <div class="hero-copy">
-        <p class="eyebrow eyebrow-light">Telecom technology · Solution architecture · Transformation</p>
-        <h1>Connecting business ambition with <em>technology that delivers.</em></h1>
-        <p class="hero-lede">I’m {siteConfig.name}, a technology architect working across telecom BSS, digital platforms and enterprise transformation. I turn complex business needs into clear, connected and practical technology solutions.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="/projects/">Explore selected work <span>↗</span></a>
-          <a class="button button-ghost" href="/about/">My experience <span>↗</span></a>
+<BaseLayout active="/" title={`${siteConfig.name} — Telecom Technology & Transformation Architect`} description="Professional portfolio of Muhammad Shoeb Al Masum: telecom technology, BSS transformation, VAS and MFS, solution architecture and enterprise integration.">
+  <section class="cv-hero">
+    <div class="shell cv-hero-inner">
+      <div class="cv-monogram" aria-hidden="true">SM</div>
+      <div class="cv-identity">
+        <p class="eyebrow">Career portfolio · Technical thought leadership</p>
+        <h1>Muhammad Shoeb Al Masum</h1>
+        <p class="cv-role">Telecom Technology & Transformation Architect</p>
+        <p class="cv-intro">Connecting business strategy, telecom platforms and enterprise architecture to shape practical technology transformation.</p>
+        <div class="cv-contact">
+          <span>⌖ {siteConfig.location}</span>
+          <a href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href={siteConfig.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          {siteConfig.email && <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>}
         </div>
-        <div class="hero-meta">
-          <span><i class="meta-dot"></i>{siteConfig.location}</span>
-          <span>Senior Transformation Architect · Grameenphone</span>
+        <div class="cv-actions">
+          <a class="cv-button cv-button-dark" href="/projects/">Explore architecture work <span>↗</span></a>
+          <a class="cv-button cv-button-outline" href={siteConfig.resumeFile} download>Download CV <span>↓</span></a>
         </div>
       </div>
-      <div class="hero-art">
-        <ArchitectureMap />
-        <p class="visual-note">A connected view of the telecom technology landscape</p>
-      </div>
-    </div>
-  </section>}
-
-  <section class="domain-ribbon shell" aria-label="Professional focus">
-    <span class="ribbon-label">FOCUS AREAS</span>
-    <span>BSS & CHARGING</span>
-    <i></i>
-    <span>VAS & MFS</span>
-    <i></i>
-    <span>SOLUTION ARCHITECTURE</span>
-    <i></i>
-    <span>TRANSFORMATION</span>
-  </section>
-
-  <section class="section shell">
-    <div class="section-intro">
-      <div>
-        <p class="eyebrow">What I bring</p>
-        <h2>Architecture shaped by business context and engineering reality.</h2>
-      </div>
-      <p class="section-summary">I work across business domains, platforms and delivery teams to make complex change understandable, achievable and sustainable.</p>
-    </div>
-    <div class="capability-grid">
-      <article class="capability-card">
-        <span class="capability-number">01 / DOMAIN</span>
-        <h3>Telecom platforms</h3>
-        <p>Deep experience across BSS, charging, VAS and mobile financial services — understanding how customer propositions translate into platform capabilities.</p>
-        <div class="capability-tags"><span>BSS</span><span>Charging</span><span>VAS</span><span>MFS</span></div>
-      </article>
-      <article class="capability-card">
-        <span class="capability-number">02 / ARCHITECTURE</span>
-        <h3>End-to-end solution design</h3>
-        <p>Connecting business journeys to applications, information, interfaces and operational responsibilities across multiple technology domains.</p>
-        <div class="capability-tags"><span>Solution design</span><span>Integration</span><span>APIs</span></div>
-      </article>
-      <article class="capability-card">
-        <span class="capability-number">03 / CHANGE</span>
-        <h3>Technology transformation</h3>
-        <p>Shaping platform evolution through architecture assessment, technology evaluation, lifecycle thinking and alignment with enterprise direction.</p>
-        <div class="capability-tags"><span>Modernization</span><span>iPaaS</span><span>TM Forum</span></div>
-      </article>
     </div>
   </section>
 
-  {homeSections.showSelectedProjects && <section class="work-section">
-    <div class="shell section">
-      <div class="section-intro">
-        <div>
-          <p class="eyebrow">Selected work</p>
-          <h2>Architecture in practice.</h2>
-        </div>
-        <div class="section-summary-wrap">
-          <p class="section-summary">A selection of architecture themes, platform assessments and transformation initiatives. Each case study is intentionally generalized to protect confidential information.</p>
-          <a class="text-link" href="/projects/">View all case studies <span>↗</span></a>
-        </div>
-      </div>
-      {featuredProjects.length ? <div class="case-grid">
-        {featuredProjects.map((project, i) => <article class="case-card">
-          <div class="case-topline"><span class="case-index">0{i + 1}</span><span class="case-category">{project.data.category}</span></div>
-          <h3><a href={`/projects/${project.id}/`}>{project.data.title}</a></h3>
-          <p>{project.data.description}</p>
-          <div class="case-tags">{project.data.tags.slice(0, 3).map((tag) => <span>{tag}</span>)}</div>
-          <a class="case-link" href={`/projects/${project.id}/`}>Read case study <span>↗</span></a>
-        </article>)}
-      </div> : <p class="empty-note">Selected case studies are being prepared.</p>}
-    </div>
-  </section>}
+  <div class="shell cv-layout">
+    <main class="cv-content">
+      <section class="cv-section" id="about">
+        <div class="cv-section-heading"><span>01</span><h2>Professional Profile</h2></div>
+        <p class="cv-lead">A telecom technology professional with nearly two decades of experience spanning network and service-platform engineering, VAS and MFS, digital platforms, solution architecture and enterprise transformation.</p>
+        <p>Currently working as Senior Transformation Architect at Grameenphone, translating business requirements into coherent technology direction across BSS, enterprise integration and digital capabilities. Experienced in connecting business propositions to platform capabilities, assessing cross-system dependencies and shaping solutions with long-term operational and architectural considerations.</p>
+        <p>My approach to architecture is grounded in business context, engineering reality and sustainable evolution — balancing domain boundaries, information, integration, security, scalability and operational readiness.</p>
+      </section>
 
-  <section class="section shell career-section">
-    <div class="section-intro">
-      <div>
-        <p class="eyebrow">Career progression</p>
-        <h2>One career. Multiple technology perspectives.</h2>
-      </div>
-      <div class="section-summary-wrap">
-        <p class="section-summary">My experience has grown from hands-on telecom engineering into domain leadership, solution architecture and enterprise transformation.</p>
-        <a class="text-link" href="/about/#career">Explore the full career timeline <span>↗</span></a>
-      </div>
-    </div>
-    <div class="career-track">
-      <article class="career-stage">
-        <span class="stage-year">2007 — 2014</span>
-        <span class="stage-marker">01</span>
-        <h3>Engineering foundations</h3>
-        <p>Telecom operations, network and service-platform engineering, troubleshooting and service performance.</p>
-      </article>
-      <article class="career-stage">
-        <span class="stage-year">2014 — 2020</span>
-        <span class="stage-marker">02</span>
-        <h3>VAS & MFS platforms</h3>
-        <p>Platform planning, domain expertise, service integration and multi-market technology responsibilities.</p>
-      </article>
-      <article class="career-stage">
-        <span class="stage-year">2020 — 2024</span>
-        <span class="stage-marker">03</span>
-        <h3>Solution & digital architecture</h3>
-        <p>Cross-domain solution design, digital platforms, APIs and technology assessment.</p>
-      </article>
-      <article class="career-stage">
-        <span class="stage-year">2024 — PRESENT</span>
-        <span class="stage-marker">04</span>
-        <h3>Transformation architecture</h3>
-        <p>BSS evolution, enterprise integration and strategic technology alignment.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="insights-band">
-    <div class="shell section">
-      <div class="section-intro">
-        <div>
-          <p class="eyebrow eyebrow-light">Thinking & perspectives</p>
-          <h2>Ideas for building technology that lasts.</h2>
+      <section class="cv-section" id="experience">
+        <div class="cv-section-heading"><span>02</span><h2>Professional Experience</h2></div>
+        <div class="cv-experience">
+          {experience.map((item) => <article class="cv-job">
+            <div class="cv-job-date">{item.date}</div>
+            <div class="cv-job-body">
+              <h3>{item.role}</h3>
+              <p class="cv-company">{item.team}</p>
+              <p>{item.summary}</p>
+              <ul>{item.highlights.map((point) => <li>{point}</li>)}</ul>
+              <div class="cv-tags">{item.tags.map((tag) => <span>{tag}</span>)}</div>
+            </div>
+          </article>)}
         </div>
-        <div class="section-summary-wrap">
-          <p class="section-summary">Notes on the architecture decisions, platform patterns and industry shifts shaping the next generation of telecom services.</p>
-          <a class="text-link text-link-light" href="/blog/">Visit the insights journal <span>↗</span></a>
-        </div>
-      </div>
-      {featuredPosts.length ? <div class="insight-list">
-        {featuredPosts.map((post) => <article class="insight-row">
-          <div><span class="insight-date">{formatDate(post.data.pubDate)}</span><span class="insight-reading">{readingTime(post.body)} MIN READ</span></div>
-          <h3><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3>
-          <a class="insight-arrow" href={`/blog/${post.id}/`} aria-label={`Read ${post.data.title}`}>↗</a>
-        </article>)}
-      </div> : <div class="insight-pillars">
-        <article><span>01</span><h3>Platform strategy</h3><p>How product, charging and service platforms evolve together.</p></article>
-        <article><span>02</span><h3>Architecture practice</h3><p>Designing clear boundaries, dependable integrations and coherent solutions.</p></article>
-        <article><span>03</span><h3>Transformation thinking</h3><p>Making technology change practical, governed and sustainable.</p></article>
-      </div>}
-    </div>
-  </section>
+      </section>
 
-  <section class="contact-section shell" id="contact">
-    <div>
-      <p class="eyebrow">Professional connection</p>
-      <h2>Working through a complex technology challenge?</h2>
-      <p class="contact-copy">I’m always interested in thoughtful conversations about telecom architecture, BSS evolution and technology transformation.</p>
-    </div>
-    <a class="button button-dark" href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span>↗</span></a>
-  </section>
+      <section class="cv-section" id="architecture-work">
+        <div class="cv-section-heading"><span>03</span><h2>Selected Architecture Work</h2></div>
+        <p class="cv-section-intro">Selected problem spaces and architecture themes. Case studies are generalized to respect organizational confidentiality.</p>
+        <div class="cv-projects">
+          {projects.slice(0, 4).map((project) => <article class="cv-project">
+            <p class="cv-project-category">{project.data.category}</p>
+            <h3><a href={`/projects/${project.id}/`}>{project.data.title} ↗</a></h3>
+            <p>{project.data.description}</p>
+            <div class="cv-tags">{project.data.tags.slice(0, 4).map((tag) => <span>{tag}</span>)}</div>
+          </article>)}
+        </div>
+        <a class="cv-more-link" href="/projects/">View all case studies ↗</a>
+      </section>
+
+      <section class="cv-section" id="insights">
+        <div class="cv-section-heading"><span>04</span><h2>Insights & Perspectives</h2></div>
+        <p class="cv-section-intro">Notes on architecture practice, telecom platforms and the technology shifts shaping digital services.</p>
+        <div class="cv-insights">
+          {posts.map((post) => <article><p class="cv-post-meta">{formatDate(post.data.pubDate)} · {readingTime(post.body)} MIN READ</p><h3><a href={`/blog/${post.id}/`}>{post.data.title} ↗</a></h3><p>{post.data.description}</p></article>)}
+        </div>
+        <a class="cv-more-link" href="/blog/">Browse all insights ↗</a>
+      </section>
+    </main>
+
+    <aside class="cv-sidebar">
+      <section class="cv-side-card">
+        <p class="eyebrow">Current position</p>
+        <h2>Senior Transformation Architect</h2>
+        <p>Information Technology<br/>Grameenphone Ltd.</p>
+        <div class="cv-side-divider"></div>
+        <p class="eyebrow">Professional base</p>
+        <p>{siteConfig.location}</p>
+      </section>
+      <section class="cv-side-card">
+        <p class="eyebrow">Core Expertise</p>
+        <ul class="cv-skill-list">{skills.map((skill) => <li>{skill}</li>)}</ul>
+      </section>
+      <section class="cv-side-card">
+        <p class="eyebrow">Education</p>
+        <h3>B.Sc. in Electrical & Electronic Engineering</h3>
+        <p>EEE</p>
+      </section>
+      <section class="cv-side-card cv-connect">
+        <p class="eyebrow">Let's connect</p>
+        <h3>Discuss architecture, platforms and transformation.</h3>
+        <a href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
+      </section>
+    </aside>
+  </div>
 </BaseLayout>
+
+<style>
+  .cv-hero { background: #f0f2f4; border-bottom: 1px solid #dce1e5; }
+  .cv-hero-inner { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 42px; align-items: center; padding-top: 68px; padding-bottom: 68px; }
+  .cv-monogram { display: grid; place-items: center; width: 142px; aspect-ratio: 1; background: #14263a; color: #d5b781; font: 700 38px var(--display); letter-spacing: -.08em; }
+  .cv-identity h1 { margin: 0; color: #14263a; font: 700 clamp(38px,5vw,58px)/1.04 var(--display); letter-spacing: -.06em; }
+  .cv-role { margin: 9px 0 0; color: #315b7e; font: 600 17px var(--display); }
+  .cv-intro { max-width: 720px; margin: 15px 0 0; color: #66737d; font-size: 13px; }
+  .cv-contact { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 20px; color: #68747c; font-size: 10px; }
+  .cv-contact a { color: #315b7e; font-weight: 700; }
+  .cv-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+  .cv-button { display: inline-flex; align-items: center; gap: 18px; padding: 10px 14px; font-size: 9px; font-weight: 700; }
+  .cv-button-dark { background: #14263a; color: #fff; border: 1px solid #14263a; }
+  .cv-button-dark:hover { color: #fff; background: #254461; }
+  .cv-button-outline { color: #14263a; border: 1px solid #b9c2c9; }
+  .cv-layout { display: grid; grid-template-columns: minmax(0,1fr) 280px; gap: 54px; align-items: start; padding-top: 42px; padding-bottom: 80px; }
+  .cv-section { padding: 25px 0 34px; border-bottom: 1px solid #d9ddda; }
+  .cv-section:first-child { padding-top: 8px; }
+  .cv-section-heading { display: flex; align-items: baseline; gap: 13px; margin-bottom: 20px; }
+  .cv-section-heading > span { color: #b18d5a; font: 700 10px var(--display); }
+  .cv-section-heading h2 { margin: 0; color: #14263a; font: 700 23px var(--display); letter-spacing: -.04em; }
+  .cv-section p { color: #66737d; font-size: 11px; line-height: 1.85; }
+  .cv-section .cv-lead { color: #354a5d; font-size: 13px; line-height: 1.9; }
+  .cv-experience { border-top: 1px solid #d9ddda; }
+  .cv-job { display: grid; grid-template-columns: 132px minmax(0,1fr); gap: 20px; padding: 21px 0; border-bottom: 1px solid #e0e3e0; }
+  .cv-job-date { padding-top: 4px; color: #98784d; font-size: 9px; font-weight: 700; }
+  .cv-job-body h3 { margin: 0; color: #14263a; font: 700 16px/1.3 var(--display); }
+  .cv-job-body .cv-company { margin: 3px 0 9px; color: #315b7e; font-size: 10px; font-weight: 700; }
+  .cv-job-body > p:not(.cv-company) { margin: 0 0 7px; }
+  .cv-job-body ul { margin: 8px 0 10px; padding-left: 17px; }
+  .cv-job-body li { margin: 4px 0; color: #66737d; font-size: 10px; line-height: 1.75; }
+  .cv-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .cv-tags span { padding: 3px 7px; border: 1px solid #dce0df; color: #68747c; font-size: 8px; }
+  .cv-section-intro { margin: -7px 0 18px; }
+  .cv-projects { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .cv-project { padding: 17px; background: #f0f2f2; border: 1px solid #e0e3e0; }
+  .cv-project-category, .cv-post-meta { margin: 0 0 7px; color: #98784d !important; font-size: 8px !important; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .cv-project h3 { margin: 0; color: #14263a; font: 700 14px/1.35 var(--display); }
+  .cv-project h3 a:hover, .cv-insights h3 a:hover { color: #9a794d; }
+  .cv-project > p:not(.cv-project-category) { margin: 8px 0; font-size: 10px; }
+  .cv-more-link { display: inline-block; margin-top: 16px; color: #315b7e; font-size: 10px; font-weight: 700; }
+  .cv-insights article { padding: 14px 0; border-top: 1px solid #e0e3e0; }
+  .cv-insights h3 { margin: 0; color: #14263a; font: 600 17px var(--display); }
+  .cv-insights article > p:last-child { margin: 5px 0 0; }
+  .cv-sidebar { display: grid; gap: 12px; }
+  .cv-side-card { padding: 20px; background: #f0f2f2; border: 1px solid #e0e3e0; }
+  .cv-side-card h2 { margin: 0 0 9px; color: #14263a; font: 700 18px/1.3 var(--display); letter-spacing: -.03em; }
+  .cv-side-card h3 { margin: 0 0 7px; color: #14263a; font: 700 13px/1.5 var(--display); }
+  .cv-side-card p:not(.eyebrow) { margin: 0; color: #68747c; font-size: 10px; line-height: 1.8; }
+  .cv-side-divider { height: 1px; margin: 16px 0; background: #d9ddda; }
+  .cv-skill-list { list-style: none; padding: 0; margin: 0; }
+  .cv-skill-list li { padding: 7px 0; border-bottom: 1px solid #dfe3e0; color: #5f6c75; font-size: 9px; line-height: 1.5; }
+  .cv-skill-list li:last-child { border-bottom: 0; }
+  .cv-connect { background: #14263a; border-color: #14263a; }
+  .cv-connect h3 { color: #f4f2ed; }
+  .cv-connect a { display: inline-block; margin-top: 12px; color: #d5b781; font-size: 9px; font-weight: 700; }
+  @media (max-width: 850px) { .cv-layout { grid-template-columns: minmax(0,1fr) 245px; gap: 25px; } .cv-job { grid-template-columns: 110px minmax(0,1fr); gap: 14px; } }
+  @media (max-width: 680px) { .cv-hero-inner { grid-template-columns: 1fr; gap: 22px; padding-top: 44px; padding-bottom: 42px; } .cv-monogram { width: 72px; font-size: 22px; } .cv-identity h1 { font-size: 39px; } .cv-role { font-size: 14px; } .cv-layout { grid-template-columns: 1fr; gap: 22px; padding-top: 22px; } .cv-sidebar { grid-template-columns: 1fr 1fr; } .cv-connect { grid-column: 1 / -1; } .cv-job { grid-template-columns: 1fr; gap: 5px; } .cv-projects { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { .cv-sidebar { grid-template-columns: 1fr; } .cv-connect { grid-column: auto; } }
+</style>
