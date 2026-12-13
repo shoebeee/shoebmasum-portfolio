@@ -29,7 +29,7 @@ const expertise = ['Telecom BSS & digital services', 'Charging & revenue managem
     <aside class="profile-panel">
       <div class="profile-inner">
         <a class="avatar-frame" href="/" aria-label="Home">
-          <div class="avatar-monogram">SM</div>
+          <img class="profile-photo" src="/images/profile.jpg" alt="Muhammad Shoeb Al Masum" />
           <span class="avatar-corner"></span>
         </a>
         <h1>{siteConfig.name}</h1>
@@ -140,7 +140,7 @@ const expertise = ['Telecom BSS & digital services', 'Charging & revenue managem
   .avatar-frame::before, .avatar-frame::after { content: ''; position: absolute; background: rgba(255,105,14,.23); }
   .avatar-frame::before { width: 1px; height: 190px; left: -10px; top: -19px; }
   .avatar-frame::after { width: 190px; height: 1px; left: -19px; top: -10px; }
-  .avatar-monogram { width: 136px; height: 136px; display: grid; place-items: center; border-radius: 18px; background: #111; color: #f5b51b; font-size: 40px; font-weight: 800; letter-spacing: -5px; box-shadow: 0 9px 17px rgba(255,105,14,.35); }
+  .profile-photo { width: 136px; height: 136px; display: block; object-fit: cover; object-position: center 35%; border-radius: 18px; box-shadow: 0 9px 17px rgba(255,105,14,.35); }
   .profile-inner > h1 { margin: 0; color: #111; font-size: clamp(27px,3vw,40px); line-height: 1.1; font-weight: 750; letter-spacing: -.8px; }
   .profile-title { margin: 8px 0 0; color: #858b91; font-size: 17px; line-height: 1.45; }
   .profile-location { margin: 16px 0 0; color: #7d8388; font-size: 15px; }
@@ -204,5 +204,5 @@ const expertise = ['Telecom BSS & digital services', 'Charging & revenue managem
   :global(html[data-cv-theme="dark"]) .secondary-list article,
   :global(html[data-cv-theme="dark"]) .cv-footer { border-color: #3b3f43; }
   @media (max-width: 900px) { .portfolio-cv { grid-template-columns: 290px minmax(0,1fr); } .profile-inner { padding: 55px 25px 25px; } .main-panel { padding: 55px 28px 35px 0; } .timeline-item { grid-template-columns: 98px 20px minmax(0,1fr); column-gap: 12px; } .timeline-content h3 { font-size: 17px; } }
-  @media (max-width: 650px) { .portfolio-cv { display: block; } .profile-inner { position: relative; min-height: 0; padding: 38px 25px 27px; } .avatar-frame { width: 112px; height: 112px; margin-bottom: 25px; } .avatar-monogram { width: 98px; height: 98px; font-size: 31px; } .profile-about { margin-top: 27px; } .profile-about h2 { margin-bottom: 12px; font-size: 25px; } .profile-bottom { margin-top: 18px; padding-top: 0; } .main-panel { padding: 38px 22px 30px; } .main-heading { margin-bottom: 28px; font-size: 30px; } .timeline-item { grid-template-columns: 1fr 18px; column-gap: 12px; } .timeline-date { grid-column: 1; grid-row: 1; padding-bottom: 7px; color: #999; font-size: 12px; } .timeline-marker { grid-column: 2; grid-row: 1 / span 2; } .timeline-marker::before { top: 5px; } .timeline-content { grid-column: 1; grid-row: 2; padding-bottom: 32px; } .timeline-content h3 { font-size: 18px; } .job-detail p, .job-detail ul { font-size: 14px; } }
+  @media (max-width: 650px) { .portfolio-cv { display: block; } .profile-inner { position: relative; min-height: 0; padding: 38px 25px 27px; } .avatar-frame { width: 112px; height: 112px; margin-bottom: 25px; } .profile-photo { width: 98px; height: 98px; } .profile-about { margin-top: 27px; } .profile-about h2 { margin-bottom: 12px; font-size: 25px; } .profile-bottom { margin-top: 18px; padding-top: 0; } .main-panel { padding: 38px 22px 30px; } .main-heading { margin-bottom: 28px; font-size: 30px; } .timeline-item { grid-template-columns: 1fr 18px; column-gap: 12px; } .timeline-date { grid-column: 1; grid-row: 1; padding-bottom: 7px; color: #999; font-size: 12px; } .timeline-marker { grid-column: 2; grid-row: 1 / span 2; } .timeline-marker::before { top: 5px; } .timeline-content { grid-column: 1; grid-row: 2; padding-bottom: 32px; } .timeline-content h3 { font-size: 18px; } .job-detail p, .job-detail ul { font-size: 14px; } }
 </style>
